@@ -1,121 +1,55 @@
-import React from 'react';
-import { Button } from 'antd';
-import './index.scss';
+import { FormattedMessage } from 'react-intl';
+import { Link, useHistory, useLocation } from 'react-router-dom';
 import { PageLayout } from '../../layouts';
-import { Row, Col } from 'antd';
+import { LogoMark } from '../../components/Logo';
+import { useAuth } from '../../auth/AuthProvider';
+import styles from './Bonus.module.scss';
 
-import bonusCard1 from '../../assets/img/bonus1.png';
-import bonusCard2 from '../../assets/img/bonus2.png';
-import bonusCard3 from '../../assets/img/bonus3.png';
+const T = (id, values) => <FormattedMessage id={id} values={values} />;
+
+const OFFERS = [
+	{ key: 'demo', tone: 'Green', to: '/trade' },
+	{ key: 'deposit', tone: 'Violet', to: '/personal/support?topic=deposit' },
+	{ key: 'status', tone: 'Gold', to: '/personal/support' },
+];
 
 export const Bonus = () => {
+	const { user } = useAuth();
+	const history = useHistory();
+	const location = useLocation();
+	const go = (to) => (user ? history.push(to) : history.push({ pathname: '/register', state: { background: location } }));
+
 	return (
 		<PageLayout>
-			<div className='bonus-wrapper'>
-				<Row className='row-width'>
-					<Col span={24}>
-						<h1 className='bonus-header'>Бонусы</h1>
-					</Col>
-				</Row>
-				<Row justify='center' align='middle' className='row-width'>
-					<Col sm={11}>
-						<img
-							className='bonus-img'
-							src={bonusCard1}
-							alt='SPRINGBONUS до 3-х раз!'
-						/>
-					</Col>
-					<Col sm={13} xl={12}>
-						<div className='bonus-info'>
-							<h2 className='bonus-info__title'>SPRINGBONUS до 3-х раз!</h2>
-							<ul className='bonus-info__description'>
-								<li>
-									Лови весеннюю волну "Springbonus" на 100% при депозите от
-									100$.
-								</li>
-								<li>
-									Держи промокод и создай себе весеннее настроение -
-									"Springbonus" удвоит твой депозит!
-								</li>
-								<li>
-									Лови весеннюю волну "Springbonus" на 100% при депозите от
-									100$.
-								</li>
-							</ul>
-
-							<Button type='primary' className='primary-btn'>
-								Внести депозит
-							</Button>
+			<div className={styles.Wrap}>
+				<h1 className={styles.Title}>{T('bonus.title')}</h1>
+				<p className={styles.Lead}>{T('bonus.lead')}</p>
+				{OFFERS.map(({ key, tone, to }, i) => (
+					<section key={key} className={`${styles.Offer} ${i % 2 ? styles.Reverse : ''}`}>
+						<div className={`${styles.Card} ${styles[tone]}`} aria-hidden='true'>
+							<span className={styles.CardTop}>
+								<LogoMark size={28} />
+								<span className={styles.CardTag}>{T(`bonus.${key}.tag`)}</span>
+							</span>
+							<span className={styles.CardBadge}>{T(`bonus.${key}.badge`)}</span>
+							<span className={styles.CardBrand}>quberan</span>
 						</div>
-					</Col>
-				</Row>
-				<Row
-					justify='center'
-					align='middle'
-					className='row-width bonus-reverse'
-				>
-					<Col sm={13} xl={12}>
-						<div className='bonus-info'>
-							<h2 className='bonus-info__title'>SPRINGBONUS до 3-х раз!</h2>
-							<ul className='bonus-info__description'>
-								<li>
-									Лови весеннюю волну "Springbonus" на 100% при депозите от
-									100$.
-								</li>
-								<li>
-									Держи промокод и создай себе весеннее настроение -
-									"Springbonus" удвоит твой депозит!
-								</li>
-								<li>
-									Лови весеннюю волну "Springbonus" на 100% при депозите от
-									100$.
-								</li>
+						<div className={styles.Info}>
+							<h2>{T(`bonus.${key}.title`)}</h2>
+							<ul>
+								{[1, 2, 3].map((n) => (
+									<li key={n}>{T(`bonus.${key}.p${n}`)}</li>
+								))}
 							</ul>
-							<Button type='primary' className='primary-btn'>
-								Внести депозит
-							</Button>
+							<button type='button' className={styles.Btn} onClick={() => go(to)}>
+								{T(`bonus.${key}.cta`)}
+							</button>
 						</div>
-					</Col>
-					<Col sm={11}>
-						<img
-							className='bonus-img'
-							src={bonusCard2}
-							alt='SPRINGBONUS до 3-х раз!'
-						/>
-					</Col>
-				</Row>
-				<Row justify='center' align='middle' className='row-width'>
-					<Col sm={11}>
-						<img
-							className='bonus-img'
-							src={bonusCard3}
-							alt='SPRINGBONUS до 3-х раз!'
-						/>
-					</Col>
-					<Col sm={13} xl={12}>
-						<div className='bonus-info'>
-							<h2 className='bonus-info__title'>SPRINGBONUS до 3-х раз!</h2>
-							<ul className='bonus-info__description'>
-								<li>
-									Лови весеннюю волну "Springbonus" на 100% при депозите от
-									100$.
-								</li>
-								<li>
-									Держи промокод и создай себе весеннее настроение -
-									"Springbonus" удвоит твой депозит!
-								</li>
-								<li>
-									Лови весеннюю волну "Springbonus" на 100% при депозите от
-									100$.
-								</li>
-							</ul>
-
-							<Button type='primary' className='primary-btn'>
-								Внести депозит
-							</Button>
-						</div>
-					</Col>
-				</Row>
+					</section>
+				))}
+				<p className={styles.Note}>
+					{T('bonus.note', { terms: <Link to='/legal/terms'>{T('bonus.terms')}</Link> })}
+				</p>
 			</div>
 		</PageLayout>
 	);

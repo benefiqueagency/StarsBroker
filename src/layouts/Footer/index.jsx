@@ -2,7 +2,6 @@ import React from 'react';
 import { Layout } from 'antd';
 import { Link } from 'react-router-dom';
 import { FormattedMessage } from 'react-intl';
-import Pay from '../../assets/img/pay.png';
 import { SUPPORT_EMAIL } from '../../constants';
 import styles from './index.module.scss';
 
@@ -37,10 +36,7 @@ const FooterBar = () => (
 			))}
 		</nav>
 		<div className={styles.Divider} />
-		<div style={{ marginTop: 31, marginBottom: 41 }}>
-			<img src={Pay} alt='' />
-		</div>
-		<div style={{ textAlign: 'center' }}>
+		<div className={styles.Risk}>
 			<FormattedMessage id='footer.risk' />
 		</div>
 	</Footer>

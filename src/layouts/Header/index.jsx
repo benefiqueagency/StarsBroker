@@ -71,7 +71,7 @@ const TopBar = () => {
 				<div className={styles.Logo} onClick={() => history.push('/')}>
 					<Logo />
 				</div>
-				<Menu mode='horizontal' className={styles.Menu}>
+				<Menu mode='horizontal' className={styles.Menu} disabledOverflow selectable={false}>
 					<Menu.Item
 						key='1'
 						className={styles.MenuItem}
@@ -84,7 +84,7 @@ const TopBar = () => {
 						className={styles.MenuItem}
 						onClick={() => history.push('/faq')}
 					>
-						F.A.Q
+						<IntlMessages id='nav.faq' />
 					</Menu.Item>
 					<Menu.Item key='4' className={styles.MenuItem} onClick={() => history.push('/leaders')}>
 						<IntlMessages id='nav.leaders' />
@@ -355,7 +355,7 @@ const TopBar = () => {
 								<IntlMessages id='nav.home' />
 							</Menu.Item>
 							<Menu.Item key='2' onClick={() => history.push('/faq')}>
-								F.A.Q
+								<IntlMessages id='nav.faq' />
 							</Menu.Item>
 							<Menu.Item key='4' onClick={() => history.push('/leaders')}>
 								<IntlMessages id='nav.leaders' />

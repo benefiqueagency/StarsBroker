@@ -1,3 +1,5 @@
+@import '../../constants/styles';
+
 :global(.start-trading) {
   text-transform: uppercase;
 }
@@ -29,9 +31,86 @@
   max-width: 100%;
 }
 
-.payment-systems {
-  margin-top: 70px;
-  margin-bottom: 48px;
+.primary-btn {
+  margin: 24px 0;
+  background: $green;
+  display: flex;
+  color: $primary-light;
+  border-radius: 5555px;
+  align-content: center;
+  justify-items: center;
+  padding: 14px 24px;
+  box-shadow: rgba(131, 246, 177, 0.6) 0px 15px 40px -12px;
+  font-family: MontserratBold;
+  font-size: 14px;
+  height: auto;
+  border: none;
+  @media (max-width: $tablet) {
+    font-size: 12px;
+  }
+  @media (max-width: 580px) {
+    font-size: 10px;
+  }
+  &:hover {
+    background: $green-hover;
+    color: $primary-light;
+    box-shadow: rgba(79,242,144, 0.6) 0px 15px 40px -12px;
+  }
+  &:active, &:focus {
+    color: $primary-light;
+    background: $green-active;
+    border-color: $green-active;
+    box-shadow: rgba(79,242,144, 0.6) 0px 15px 40px -12px;
+  }
+}
+
+.trust {
+  list-style: none;
+  padding: 0;
+  margin: 56px 0 48px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-left: 3px solid $green;
+    padding-left: 14px;
+  }
+  b {
+    font-family: Montserrat, sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 1.1;
+    color: $light-gray;
+  }
+  span {
+    color: $secondary;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+}
+
+.device {
+  border: 10px solid #151a26;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: #151a26;
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  &--small {
+    max-width: 860px;
+    margin: 0 auto 40px;
+  }
+  @media (max-width: 568px) {
+    border-width: 5px;
+    border-radius: 10px;
+  }
 }
 
 .home-section {
@@ -52,7 +131,7 @@
 
 
 
-h2  {
+.home-section h2 {
   font-family: Montserrat;
   font-style: normal;
   font-weight: 900;
@@ -121,11 +200,23 @@ h2  {
     font-size: 16px;
     line-height: 1.3;
   }
-  .payment-systems {
+  .trust {
     margin-top: 40px;
+    b {
+      font-size: 22px;
+    }
   }
-  h2 {
+  .home-section h2 {
     margin-top: 32px;
     font-size: 26px;
+  }
+}
+
+@media (max-width: 568px) {
+  .homeBox {
+    padding-bottom: 24px;
+    img {
+      height: 160px;
+    }
   }
 }

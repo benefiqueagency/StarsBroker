@@ -303,7 +303,7 @@ function Panel({ kind, onClose }) {
 				<Link to='/personal'>{T('menu.profile')}</Link>
 				<Link to='/personal/finances/charge'>{T('menu.finances')}</Link>
 				<Link to='/personal/support'>{T('menu.support')}</Link>
-				<Link to='/faq'>F.A.Q</Link>
+				<Link to='/faq'>FAQ</Link>
 				<Link to='/bonuses'>{T('nav.bonuses')}</Link>
 				<Link to='/legal/risk'>{T('legal.risk.title')}</Link>
 			</nav>
