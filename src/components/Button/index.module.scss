@@ -1,0 +1,38 @@
+.primary {
+  background-color: #83F6B1;
+  border-color: transparent;
+  color: #3C4561;
+  width: 190px;
+  font-family: GilroyBold;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 100%;
+  border-radius: 25px;
+  height: 40px;
+  outline: 0;
+  cursor: pointer;
+  transition: all 0.5s;
+  box-shadow: 0px 1px 11px 1px rgba(131, 246, 177, 0.4);
+  &:hover {
+    background: #4FF290;
+    color: #3C4561;
+    box-shadow: rgba(79, 242, 144, 0.6) 0px 15px 40px -12p
+  }
+}
+
+.secondary {
+  background-color: transparent;
+  border: 1px solid #91ACD4;
+  color: #91ACD4;
+  width: 190px;
+  font-family: GilroyBold;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 100%;
+  border-radius: 25px;
+  height: 40px;
+  outline: 0;
+  cursor: pointer;
+}

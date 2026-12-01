@@ -1,0 +1,61 @@
+@import "../../constants/styles.scss";
+
+.stake-box {
+  display: inline-block;
+  background: $primary;
+  padding: 10px;
+  margin-left: 100px;
+}
+.stake-box__btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 27px;
+  margin: 8px 8px 0 0;
+  background: rgba(84, 94, 123, 0.4);
+  border: 2px solid #545e7b;
+  border-radius: 5px;
+  cursor: pointer;
+  outline: none;
+  span {
+    opacity: 0.5;
+  }
+}
+.stake-box__title {
+  margin-bottom: 9px;
+  span {
+    display: inline-block;
+    color: $light-gray;
+    font-size: 14px;
+    line-height: 100%;
+    &:last-child {
+      margin-left: 4px;
+      vertical-align: bottom;
+    }
+  }
+}
+.stake-tooltip .ant-tooltip-content {
+  background: #373f55;
+  border: 2px solid #545e7b;
+  box-sizing: border-box;
+  border-radius: 5px;
+}
+.stake-tooltip .ant-tooltip-inner {
+  font-family: GilroyRegular;
+  font-size: 14px;
+  line-height: 110%;
+  color: #eeeeee;
+  background: #373f55;
+  padding: 18px;
+}
+.stake-tooltip .ant-tooltip-arrow-content {
+  background: #373f55;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #545e7b;
+}
+.stake-tooltip .ant-tooltip-arrow {
+  width: 15px;
+  height: 25px;
+}

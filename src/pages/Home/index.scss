@@ -1,0 +1,88 @@
+:global(.start-trading) {
+  text-transform: uppercase;
+}
+
+.hero__title { 
+    text-align: left;
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 900;
+    font-size: 58px;
+    line-height: 100%;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero__description {
+    font-family: Gilroy;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 100%;
+    margin-bottom: 35px;
+}
+
+.img-responsive {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.payment-systems {
+  margin-top: 70px;
+}
+
+h2  {
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 100%;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.text-green {
+  color: #83F6B1;
+}
+
+.moneyBg-section {
+  background-size: cover;
+  background-position: center center;
+}
+
+.homeBox {
+  background: #2E354B;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-items: center;
+  align-items: center;
+  max-width: 474px;
+  max-height: 423px;
+  padding: 10px 75px 80px;
+
+  img {
+    min-height: 228px;
+  }
+
+  h3 {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 900;
+    font-size: 22px;
+    line-height: 100%;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  p {
+    font-family: Gilroy;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 100%;
+    text-align: center;
+    color: rgba(238, 238, 238, 0.7);
+
+  }
+}

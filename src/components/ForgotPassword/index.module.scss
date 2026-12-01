@@ -1,0 +1,89 @@
+@import '../../constants/styles';
+
+.ForgotPasswordLabel {
+  font-family: GilroyRegular;
+  * label {
+    color: $secondary;
+    display: initial;
+    &:before {
+      content: '' !important;
+    }
+  }
+  &:global {
+    & > .ant-form-item-control {
+      .ant-form-item-explain {
+        margin-bottom: 4px;
+        margin-left: 4px;
+      }
+    }
+    &.ant-form-item-has-error {
+      * input {
+        color: $red
+      }
+    }
+  }
+}
+
+.ForgotPasswordInput {
+  height: 40px;
+  color: $light-gray;
+  background-color: $primary-light;
+  border-color: $primary-light;
+  padding-left: 21px;
+  font-family: GilroyMedium;
+  input {
+    border: none;
+    background-color: $primary-light;
+    &:hover, &:active {
+      background-color: $primary-light-hover;
+    }
+  }
+  &:global {
+    & > .ant-input {
+      padding-left: 9px !important;
+    }
+  }
+  &:hover, &:active {
+    background-color: $primary-light-hover;
+    input {
+      background-color: $primary-light-hover;
+    }
+  }
+}
+
+.GoBack {
+  color: $dashed-link;
+  text-transform: uppercase;
+  border-bottom: 1px dotted;
+  display: block;
+  width: 140px;
+  text-align: center;
+  margin: 0 auto;
+  margin-top: -14px;
+  font-family: GilroyBold;
+  &:hover {
+    cursor: pointer;
+    color: $dashed-link-hover;
+  }
+}
+
+.ForgotPasswordButton {
+  background: $green;
+  color: $primary-light;
+  border-radius: 5555px;
+  height: 42px;
+  width: 237px;
+  box-shadow: rgba(131, 246, 177, 0.6) 0px 15px 40px -12px;
+  font-family: MontserratBold;
+  &:hover {
+    background: $green-hover;
+    color: $primary-light;
+    box-shadow: rgba(79,242,144, 0.6) 0px 15px 40px -12px;
+  }
+  &:active, &:focus {
+    color: $primary-light;
+    background: $green-active;
+    border-color: $green-active;
+    box-shadow: rgba(79,242,144, 0.6) 0px 15px 40px -12px;
+  }
+}

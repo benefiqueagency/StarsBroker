@@ -1,0 +1,103 @@
+@import "../../constants/styles.scss";
+.card-wrapper {
+  .card-svg-gray svg{
+    width: 10px;
+    margin: 1px 8px;
+    transform: rotate(-90deg);
+  }
+  .ant-card {
+    width: 309px;
+    background: linear-gradient(0deg, #2e354b, #2e354b), #c4c4c4;
+    box-shadow: -25px -25px 50px rgba(56, 65, 94, 0.4), 25px 25px 50px #1e263d;
+    border-radius: 5px;
+    color: $light-gray;
+  }
+  .ant-card-head {
+    height: 45px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 100%;
+    border: none;
+    background: $green;
+    font-family: MontserratBold, sans-serif;
+    color: $primary-light;
+    .ant-card-head-wrapper {
+      height: 100%;
+    }
+  }
+  .ant-card-body {
+    font-family: GilroyRegular, sans-serif;
+    padding: 18px 30px 26px;
+  }
+  .card__content-wrap {
+    display: flex;
+    justify-content: space-between;
+  }
+  .card__coin {
+    margin-right: 14px;
+    font-size: 22px;
+    vertical-align: middle;
+  }
+  .card__time {
+    margin-top: 7px;
+    font-size: 16px;
+    font-family: GilroyRegular;
+    line-height: 100%;
+  }
+  .card__money {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-top: 6px;
+    margin-right: -5px;
+    font-size: 22px;
+    line-height: 100%;
+    .card-before {
+      display: inline-block;
+      margin: auto;
+      &::before {
+        content: '$';
+        display: inline-block;
+      }
+    }
+    .card__money-item {
+      margin: 0;
+    }
+    .card__money-item:last-child {
+      font-size: 16px;
+    }
+  }
+}
+.red-money .card__money-item:first-child {
+  color: #FF8080;
+   &::before {
+        content: '-$';
+        display: inline-block;
+      }
+}
+.green-money .card__money-item:first-child {
+  color: $green;
+   &::before {
+        content: '+$';
+        display: inline-block;
+      }
+}
+.colors-green .ant-card-head {
+  background: $green;
+  color: $primary-light;
+}
+
+.colors-red .ant-card-head {
+  background: $red;
+  color: #944141;
+  
+}
+.colors-white .ant-card-head {
+  background: $light-gray;
+  color: $primary-light;
+}
+.colors-yellow .ant-card-head {
+  background: #FFEF63;
+  color: $primary-light;
+}

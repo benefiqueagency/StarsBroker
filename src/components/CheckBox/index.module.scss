@@ -1,0 +1,15 @@
+.checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #5d6a91;
+  border-radius: 4px;
+}
+
+.checked {
+  background-color: #83F6B1;
+  border-color: transparent !important;
+}

@@ -1,0 +1,441 @@
+@import "../../constants/styles";
+
+.Header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 109px;
+  background: $primary-dark;
+  border-bottom: 1px solid rgba(170, 170, 170, 0.5);
+  padding: 0 235px;
+  @media (max-width: $tablet) {
+    padding: 0 90px;
+  }
+  @media (max-width: $mobile) {
+    width: 320px;
+    height: 51px;
+    padding: 0 22px;
+  }
+}
+
+.Menu {
+  text-transform: uppercase;
+  margin-left: 96px;
+  background: none;
+  border: none;
+  height: 100%;
+  @media (max-width: $tablet) {
+    margin-left: 31px;
+  }
+  @media (max-width: $mobile) {
+    display: none;
+  }
+}
+
+.MenuItem {
+  margin: 0 11px !important;
+  font-family: MontserratBold;
+  color: #eee !important;
+  border-top: 8px solid transparent !important;
+  border-bottom: none !important;
+  line-height: 95px;
+  &:hover,
+  &:active,
+  &:focus {
+    border-bottom: none !important;
+    color: #eee !important;
+    border-top: 8px solid $green !important;
+  }
+}
+
+.MenuItemGreen {
+  margin: 0 11px !important;
+  font-family: MontserratBold;
+  color: $green !important;
+  line-height: 95px;
+  border-top: 8px solid transparent !important;
+  border-bottom: none !important;
+  &:hover,
+  &:active,
+  &:focus {
+    border-bottom: none !important;
+    color: $green !important;
+    border-top: 8px solid $green !important;
+  }
+}
+
+.TradeButton {
+  background: $green;
+  color: $primary-light;
+  border-radius: 5555px;
+  height: 42px;
+  width: 125px;
+  box-shadow: rgba(131, 246, 177, 0.6) 0px 15px 40px -12px;
+  font-family: MontserratBold;
+  font-size: 14px;
+  margin-right: 66px;
+  @media (max-width: $mobile) {
+    height: 31px;
+    width: 75px;
+    margin-left: 21px;
+    padding: 0 10px;
+    font-size: 10px;
+    margin-right: 14px;
+  }
+  &:hover {
+    background: $green-hover;
+    color: $primary-light;
+    box-shadow: rgba(79, 242, 144, 0.6) 0px 15px 40px -12px;
+  }
+  &:active,
+  &:focus {
+    color: $primary-light;
+    background: $green-active;
+    border-color: $green-active;
+    box-shadow: rgba(79, 242, 144, 0.6) 0px 15px 40px -12px;
+  }
+}
+
+.User {
+  width: 60px;
+  height: 60px;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  @media (max-width: $mobile) {
+    display: none;
+  }
+  img {
+    position: absolute;
+    top: 9px;
+    left: 11px;
+    border: 1px solid $primary-light;
+    border-radius: 50%;
+  }
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.NotAuth {
+  margin-right: 36px;
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.Count {
+  position: absolute;
+  right: -10px;
+  top: 6px;
+  width: 29px;
+  height: 20px;
+  background-color: #83f6b1;
+  color: #424869;
+  border-radius: 30px;
+  line-height: normal;
+  padding: 2px 6px;
+  font-family: GilroyBold;
+}
+
+.Logo {
+  img {
+    width: 90px;
+  }
+}
+
+.Arrow {
+  color: #888c94;
+  margin-right: 33px;
+  margin-left: 16px;
+  @media (max-width: $mobile) {
+    display: none;
+  }
+}
+
+.VerticalMenu {
+  display: none;
+  @media (max-width: $mobile) {
+    display: flex;
+  }
+}
+
+.Lang {
+  font-family: MontserratBold;
+  position: relative;
+  @media (max-width: $mobile) {
+    display: flex;
+    align-items: center;
+    margin-right: 12px;
+  }
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.LangPopover {
+  display: flex;
+  flex-direction: column;
+  background: $primary;
+  width: 121px;
+  height: 119px;
+  position: absolute;
+  border: 3px solid $primary-light;
+  border-radius: 5px;
+  right: -78px;
+  top: 50px;
+  > span {
+    line-height: 38px;
+  }
+  @media (max-width: $mobile) {
+    width: 320px;
+    left: -112px;
+    top: 57px;
+  }
+}
+
+.Popover {
+  display: flex;
+  height: 303px;
+  background: #ccc;
+  position: absolute;
+  right: 313px;
+  top: 117px;
+  background: transparent;
+  z-index: 99;
+  @media (max-width: $tablet) {
+    right: 167px;
+  }
+  @media (max-width: $mobile) {
+    display: none;
+  }
+  .First {
+    width: 252px;
+    background: $primary;
+    border: 3px solid $primary-light;
+    border-radius: 5px;
+    .FirstSiderTop {
+      line-height: initial;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      .FirstAvatar {
+        width: 60px;
+        height: 60px;
+        background-image: url("../../assets/img/diagram.png");
+        background-size: cover;
+        position: relative;
+        margin-top: 8px;
+        img {
+          position: absolute;
+          top: 11px;
+          left: 6px;
+          border: 1px solid $primary-light;
+          border-radius: 50%;
+        }
+      }
+    }
+  }
+  .Second {
+    width: 288px;
+    background: $primary;
+    margin-left: 8px;
+    border: 3px solid $primary-light;
+    border-radius: 5px;
+    .SecondSiderMenu {
+      background: $primary;
+      border: none;
+      padding-top: 23px;
+      &:global {
+        & > .ant-menu-item-selected {
+          background-color: $box !important;
+          color: $light-gray;
+        }
+        & > .ant-menu-item {
+          &:hover,
+          &:active {
+            background-color: $box !important;
+            color: $light-gray !important;
+          }
+          &:after {
+            display: none !important;
+          }
+        }
+        & > li {
+          display: flex;
+          align-items: center;
+        }
+      }
+    }
+  }
+  .MenuCount {
+    @extend .Count;
+    left: 109px;
+    top: 11px;
+    margin-left: 15px;
+  }
+}
+
+.MobilePopover {
+  display: none;
+  width: 100%;
+  height: 320px;
+  background: $primary-dark;
+  @media (max-width: $mobile) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    z-index: 99;
+    top: 51px;
+    right: 0;
+  }
+  .MobileMenu {
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    text-align: center;
+    &:global {
+      & > li {
+        margin: 0 11px !important;
+        border: none !important;
+        font-family: MontserratBold;
+        &:hover,
+        &:active,
+        &:focus {
+          color: $green !important;
+          border: none !important;
+        }
+      }
+    }
+  }
+}
+
+.MobileTradeButton {
+  @extend .TradeButton;
+  @media (max-width: $mobile) {
+    height: 26px;
+    width: 107px;
+  }
+}
+
+//Modal
+.Modal {
+  padding-bottom: 0;
+  &:global {
+    > .ant-modal-content {
+      background: $primary;
+      border: 3px solid $primary-light;
+      border-radius: 10px;
+    }
+  }
+}
+
+.ModalButtonLogin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $secondary;
+  border: 1px solid $secondary;
+  border-radius: 5px;
+  height: 40px;
+  width: 106px;
+  font-family: MontserratBold;
+  &:global {
+    & > svg {
+      path {
+        fill: $secondary;
+      }
+    }
+  }
+
+  &:focus,
+  &:hover {
+    color: $black;
+    background: $secondary-hover;
+    border-color: $secondary-hover;
+    &:global {
+      & > svg {
+        path {
+          fill: $black;
+        }
+      }
+    }
+  }
+  &:active {
+    color: $secondary-active;
+  }
+}
+
+.ModalButtonRegister {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $secondary;
+  border: 1px solid $secondary;
+  border-radius: 5px;
+  height: 40px;
+  width: 158px;
+  font-family: MontserratBold;
+  margin-left: 8px;
+  &:global {
+    & > svg {
+      path {
+        fill: $secondary;
+      }
+    }
+  }
+
+  &:focus,
+  &:hover {
+    color: $black;
+    background: $secondary-hover;
+    border-color: $secondary-hover;
+    &:global {
+      & > svg {
+        path {
+          fill: $black;
+        }
+      }
+    }
+  }
+  &:active {
+    color: $secondary-active;
+  }
+}
+
+.Active {
+  background: $secondary-hover;
+  color: $black;
+  &:global {
+    & > svg {
+      path {
+        fill: $black;
+      }
+    }
+  }
+  &:active {
+    color: $secondary-active;
+  }
+}
+
+.CopyToClipBoard {
+  display: flex;
+  margin-left: 8px;
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.LangItem {
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  &:hover {
+    cursor: pointer;
+    background: $primary-light-hover;
+  }
+}

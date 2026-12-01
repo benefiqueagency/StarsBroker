@@ -1,0 +1,79 @@
+@import '../../constants/styles';
+
+.Footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-top: 1px solid rgba(170, 170, 170, .5);
+  //margin: 0 235px;
+  margin-top: 92px;
+  background: $primary-dark;
+}
+
+.Menu {
+  text-transform: uppercase;
+  margin-left: 80px;
+  background: none;
+  border: none;
+  &:global {
+    & > li {
+      border: none !important;
+      font-family: MontserratBold;
+      &:hover, &:active, &:focus {
+        color: $green !important;
+        border: none !important;
+      }
+    }
+  }
+}
+
+.FooterMenu {
+  @extend .Menu;
+  li {
+    &:after {
+      position: absolute;
+      content: '';
+      background: #C4C4C4;
+      width: 2px;
+      height: 11px;
+      right: -10px;
+      top: 17px;
+    }
+  }
+}
+
+.MenuItem {
+  margin: 0 11px !important;
+  font-family: MontserratBold;
+  color: #eee !important;
+  &:hover,
+  &:active,
+  &:focus {
+    color: #eee !important;
+  }
+}
+
+.IconsContainer {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  & > div, & > svg {
+    cursor: pointer;
+  }
+}
+.EmailIconContainer {
+  display: flex;
+  bottom: 3px;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid white;
+  border-radius: 36px;
+  margin-left: 8px;
+  width: 36px;
+  color: #ffffff !important;
+  height: 36px;
+  svg {
+    margin-left: 0;
+  }
+}

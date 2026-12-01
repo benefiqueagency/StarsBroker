@@ -1,0 +1,109 @@
+
+@import '../../constants/styles';
+.bonus-wrapper {
+  @media (max-width: $tablet) {
+    padding: 0 38px;
+  }
+  .bonus-reverse {
+    @media (max-width: 580px) {
+      flex-direction: column-reverse;
+    }
+  }
+}
+.primary-btn {
+  margin: 24px 0;
+  background: $green;
+  display: flex;
+  color: $primary-light;
+  border-radius: 5555px;
+  align-content: center;
+  justify-items: center;
+  padding: 14px 24px;
+  box-shadow: rgba(131, 246, 177, 0.6) 0px 15px 40px -12px;
+  font-family: MontserratBold;
+  font-size: 14px;
+  height: auto;
+  border: none;
+  @media (max-width: $tablet) {
+    font-size: 12px;
+  }
+  @media (max-width: 580px) {
+    font-size: 10px;
+  }
+  &:hover {
+    background: $green-hover;
+    color: $primary-light;
+    box-shadow: rgba(79,242,144, 0.6) 0px 15px 40px -12px;
+  }
+  &:active, &:focus {
+    color: $primary-light;
+    background: $green-active;
+    border-color: $green-active;
+    box-shadow: rgba(79,242,144, 0.6) 0px 15px 40px -12px;
+  }
+}
+.bonus-header {
+  margin-top: 79px;
+  font-family: MontserratRegular, sans-serif;
+  font-size: 36px;
+  line-height: 44px;
+  @media (max-width: $tablet) {
+    font-size: 30px;
+    line-height: 37px;
+  }
+}
+.bonus-img {
+  width: 100%;
+}
+.bonus-info {
+
+    &__title {
+        font-family: GilroyBold, sans-serif;
+        font-size: 36px;
+        line-height: 44px;
+        display: flex;
+        align-items: center;
+        color: $light-gray;
+        @media (max-width: $tablet) {
+          font-size: 30px;
+          line-height: 36px;
+        }
+        @media (max-width: 580px) {
+          font-size: 22px;
+          line-height: 27px;
+        }
+      }
+
+      &__description  {
+          list-style: none;
+          padding: 0;
+          margin: 0 0 26px 0;
+        li {
+            font-family: GilroyRegular, sans-serif;
+            font-size: 16px;
+            line-height: 100%;
+            color: $light-gray;
+            display: flex;
+            @media (max-width: $tablet) {
+              font-size: 14px;
+              line-height: 110%;
+            }
+            @media (max-width: 580px) {
+              font-size: 12px;
+              line-height: 110%;
+            }
+            &:before {
+                content: url(../../assets/img/done.svg);
+                display: inline-block;
+                margin-right: 7px;
+            }
+            &:not(:last-child){
+                margin-bottom: 14px;
+            }
+        }
+      }
+}
+  
+  
+
+

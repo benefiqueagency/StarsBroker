@@ -1,0 +1,193 @@
+@import "../../constants/styles.scss";
+
+.replenish-deposit-info {
+  z-index: 1100;
+  .ant-modal-content {
+    max-width: 1450px;
+  }
+  .ant-modal-body {
+    font-family: GilroyRegular;
+    font-size: 16px;
+    padding: 91px;
+    line-height: 110%;
+    text-align: left;
+    @media screen and (max-width: 768px) {
+      font-size: 14px;
+      padding: 50px;
+    }
+    @media screen and (max-width: 480px) {
+      font-size: 10px;
+      padding: 22px;
+    }
+  }
+}
+.replenish-deposit {
+  .modal-percent {
+    margin: auto;
+    margin-bottom: 42px;
+    width: 68px;
+    background: $green;
+    padding: 9px 0;
+    color: #272c44;
+    border-radius: 0px 0px 5px 5px;
+    font-family: GilroyBold, sans-serif;
+    font-size: 16px;
+    line-height: 100%;
+    @media screen and (max-width: 480px) {
+      margin-bottom: 12px;
+      font-size: 10px;
+      width: 42px;
+      height: 20px;
+      line-height: 40%;
+    }
+  }
+  .modal-timer {
+    font-size: 22px;
+    color: $green;
+    font-family: GilroyRegular, sans-serif;
+    svg {
+      margin-right: 8px;
+    }
+    @media screen and (max-width: 480px) {
+      font-size: 12px;
+      svg {
+        width: 11px;
+        vertical-align: bottom;
+      }
+    }
+  }
+  .modal-header {
+    margin-top: 27px;
+    margin-bottom: 30px;
+    font-size: 36px;
+    color: $light-gray;
+    font-family: GilroyBold, sans-serif;
+    @media screen and (max-width: 768px) {
+      font-size: 28px;
+    }
+    @media screen and (max-width: 480px) {
+      margin: 4px;
+      font-size: 14px;
+    }
+  }
+  .modal-select-wrapper {
+    margin-top: 23px;
+    margin-bottom: 15px;
+  }
+  .ant-select-selector {
+    background: #3c4561 !important;
+    border-radius: 5px !important;
+    border: none !important;
+    font-family: GilroyBold !important;
+    color: $light-gray !important;
+  }
+  .add-card-wrapper {
+    width: 100%;
+    height: 205px;
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+    margin-bottom: 46px;
+    @media screen and (max-width: 768px) {
+      height: 180px;
+    }
+    @media screen and (max-width: 480px) {
+      height: 130px;
+      margin: 0;
+      margin-top: 24px;
+    }
+  }
+  .credited {
+    color: $light-gray;
+    font-family: GilroyBold, sans-serif;
+    font-size: 16px;
+    line-height: 100%;
+    span {
+      color: $green;
+    }
+    @media screen and (max-width: 480px) {
+     font-size: 12px;
+    }
+  }
+  .modal-button {
+    width: 135px;
+    height: 42px;
+    font-size: 14px;
+    font-family: MontserratBold, sans-serif;
+    background: $green;
+    border-radius: 55px;
+    color: #282a3b;
+    margin: 24px;
+    box-shadow: 0 10px 40px -15px $green;
+    cursor: pointer;
+    &:hover {
+      background: #4ff290;
+    }
+    &:active {
+      background: #5dde90;
+    }
+    @media screen and (max-width: 768px) {
+      width: 121px;
+      height: 40px;
+      font-size: 12px;
+    }
+    @media screen and (max-width: 480px) {
+      width: 101px;
+      height: 30px;
+      font-size: 10px;
+    }
+  }
+  // Second Modal - info
+  .modal-button-back {
+    display: none;
+    height: 30px;
+    font-family: MontserratBold;
+    font-size: 10px;
+    color: #91acd4;
+    border-color: #91acd4;
+    margin-left: 24px;
+    @media screen and (max-width: 480px) {
+      display: inline-block;
+    }
+  }
+  .modal-title {
+    color: $secondary;
+    font-family: GilroyRegular, sans-serif;
+    font-size: 14px;
+    line-height: 100%;
+    @media screen and (max-width: 480px) {
+      max-width: 280px;
+      font-size: 10px;
+    }
+  }
+  .modal-more {
+    margin-top: 8px;
+    font-size: 14px;
+    font-family: GilroyBold, sans-serif;
+    text-transform: uppercase;
+    color: $secondary;
+    background: transparent;
+    border: none;
+    outline: none;
+    border-bottom: 1px dashed $secondary;
+    cursor: pointer;
+    @media screen and (max-width: 480px) {
+      font-size: 12px;
+    }
+  }
+  .show-mobile {
+    display: none !important;
+    @media screen and (max-width: 480px) {
+      display: inline-block !important;
+    }
+  }
+  .hide {
+    @media screen and (max-width: 480px) {
+      display: none;
+    }
+  }
+}
+.modal-option:hover {
+  background: #2d3449;
+  color: #eee;
+}

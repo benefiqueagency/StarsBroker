@@ -1,0 +1,36 @@
+@import "../../constants/styles.scss";
+$color: rgba(238, 238, 238, 0.5);
+
+.Input {
+  width: 168px;
+  background-color: rgba(84, 94, 123, 0.4);
+  border: 2px solid #545e7b;
+  justify-content: center;
+  &:global {
+    & > .ant-input-affix-wrapper {
+      font-family: GilroyRegular;
+    }
+    & > .ant-input {
+      width: 17px;
+      color: $color;
+      border: 2px solid red;
+      text-align: center;
+      font-size: 16px;
+      background-color: transparent;
+    }
+    & > .ant-input-prefix {
+      color: $color;
+      margin-right: 0;
+      margin-top: 3px;
+      font-size: 12px;
+    }
+  }
+}
+.Tooltip {
+  &:global {
+    & > .ant-tooltip-content{
+      background: #373f55;
+      border: 2px solid #545e7b;
+    }
+  }
+}

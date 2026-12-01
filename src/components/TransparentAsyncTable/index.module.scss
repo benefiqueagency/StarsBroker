@@ -1,0 +1,56 @@
+.tableContainer {
+
+}
+
+.actions {
+  margin: 36px 0;
+  display: flex;
+  justify-content: center;
+  & button {
+    background-color: #91ACD4;
+    color: #3C4561;
+    height: 42px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 14px;
+  }
+}
+
+.table {
+  width: 100%;
+  & thead {
+    line-height: 40px;
+    font-size: 16px;
+    & tr th {
+      text-align: center;
+    }
+  }
+}
+
+.row {
+  height: 50px;
+  background-color: rgba(145,172,212,.1);
+  transition: all .5s;
+  &:hover {
+    background-color: rgba(145,172,212,.3);
+    cursor: pointer;
+  }
+}
+
+.headerSpace {
+  height: 15px;
+}
+
+.rowSpacer {
+  height: 5px;
+}
+
+.loaderWrapper {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  & > div {
+    bottom: 5px;
+  }
+}

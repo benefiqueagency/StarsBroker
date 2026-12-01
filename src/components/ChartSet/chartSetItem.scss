@@ -1,0 +1,50 @@
+@import '../../constants/styles';
+
+.chart-set-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid $secondary;
+  color: $secondary;
+  font-family: GilroyBold, sans-serif;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  transition: .3s;
+  cursor: pointer;
+  &:hover {
+    opacity: .7 !important;
+  }
+  svg {
+    margin: auto;
+  }
+}
+
+.cart-set-tooltip {
+  .ant-tooltip-inner {
+    background: #373f55;
+    border: 2px solid #545e7b;
+    box-sizing: border-box;
+    border-radius: 5px;
+    min-height: 40px;
+    padding: 9px 12px;
+  }  
+  .ant-tooltip-inner {
+    font-family: GilroyRegular;
+    line-height: 50px;
+    font-size: 14px;
+    line-height: 140%;
+    color: #eeeeee;
+    background: #373f55;
+  }
+  .ant-tooltip-arrow-content {
+    background: #373f55;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #545e7b;
+  }
+  .ant-tooltip-arrow {
+    width: 20px;
+    height: 15px;
+  }
+}

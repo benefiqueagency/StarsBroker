@@ -1,0 +1,18 @@
+{
+  "app.login": "Login",
+  "app.registration": "Registration",
+  "login.button": "Login",
+  "login.email": "Email",
+  "login.password": "Password",
+  "login.forgotPassword": "Forgot password?",
+  "login.rememberMe": "Remember me",
+  "login.requiredEmail": "Please input your email!",
+  "registration.requiredPassword": "Please input your password!",
+  "registration.button": "Create account",
+  "registration.nick": "Username",
+  "registration.email": "Email",
+  "registration.password": "Password",
+  "registration.termText": "I agree to the Offer Agreement, Privacy Policy and Risk Disclosure",
+  "registration.username": "Please input your nickname!",
+  "registration.terms": "Please accept terms!"
+}

@@ -1,0 +1,104 @@
+@import "../../constants/styles.scss";
+.trade-buttons {
+  max-width: 168px;
+  font-family: MontserratBold, sans-serif;
+  color: $white;
+  button {
+    outline: none;
+    border: none;
+    transition: .3s;
+    cursor: pointer;
+  }
+  .trade-buttons__overlap {
+    width: 100%;
+    height: 51px;
+    margin: 8px 0;
+    background: linear-gradient(0deg, #7d98c0, #7d98c0), #91acd4;
+    box-shadow: 10px 10px 24px rgba(226, 230, 255, 0.2);
+    border-radius: 5px;
+    font-size: 14px;
+    text-shadow: 1px 1px 2px rgba(66, 72, 105, 0.35);
+    text-align: center;
+    text-transform: uppercase;
+    .trade-buttons__overlap_multiplier {
+      font-size: 7px;
+    }
+    &:hover {
+      background: linear-gradient(0deg, #7D98C0, #6b82a5), #91ACD4;
+    }
+    &:active {
+      background: linear-gradient(0deg, #6984AC, #6984AC), linear-gradient(0deg, #7D98C0, #7D98C0), #91ACD4;
+    }
+    &:disabled {
+      opacity: .5;
+    }
+  }
+  .trade-buttons__btn {
+    width: 100%;
+    height: 108px;
+    background: linear-gradient(116.61deg, #83f6b1 0%, #76d89d 100.62%);
+    box-shadow: 10px 10px 24px rgba(127, 235, 170, 0.2);
+    border-radius: 5px;
+    font-size: 22px;
+    line-height: 100%;
+    text-shadow: 1px 1px 2px rgba(66, 72, 105, 0.35);
+    .trade-buttons__btn_percent {
+      font-size: 16px;
+    }
+    .trade-buttons__triangle {
+      display: block;
+      margin: auto;
+    }
+    &:hover {
+      background: linear-gradient(0deg, rgba(84, 94, 123, 0.15), rgba(84, 94, 123, 0.15)), linear-gradient(116.61deg, #83F6B1 0%, #76D89D 100.62%);
+    }
+    &:active {
+      background: linear-gradient(0deg, rgba(84, 94, 123, 0.35), rgba(84, 94, 123, 0.35)), linear-gradient(116.61deg, #83F6B1 0%, #76D89D 100.62%);
+    }
+    &:disabled {
+      opacity: .5;
+    }
+    &:last-child {
+      background: linear-gradient(116.19deg, #f48a8a 0%, #f76a6a 100%);
+      box-shadow: 10px 10px 24px rgba(247, 112, 112, 0.2);
+      .trade-buttons__triangle {
+        transform: rotate(180deg);
+      }
+      &:hover {
+        background: linear-gradient(0deg, rgba(84, 94, 123, 0.15), rgba(84, 94, 123, 0.15)), linear-gradient(116.19deg, #F48A8A 0%, #F76A6A 100%);
+      }
+      &:active {
+        background: linear-gradient(0deg, rgba(84, 94, 123, 0.35), rgba(84, 94, 123, 0.35)), linear-gradient(116.19deg, #F48A8A 0%, #F76A6A 100%);
+      }
+    }
+  }
+  
+}
+.trade-buttons-tooltip {
+  .ant-tooltip-inner {
+    background: #373f55;
+    border: 2px solid #545e7b;
+    box-sizing: border-box;
+    border-radius: 5px;
+  }  
+  .ant-tooltip-inner {
+    height: 50px;
+    line-height: 48px !important;
+    padding: 0 13px;
+    font-family: GilroyRegular;
+    font-size: 14px;
+    line-height: 110%;
+    color: #eeeeee;
+    background: #373f55;
+  }
+  .ant-tooltip-arrow-content {
+    background: #373f55;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #545e7b;
+  }
+  .ant-tooltip-arrow {
+    width: 14.5px;
+    height: 25px;
+  }
+}

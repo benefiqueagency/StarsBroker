@@ -1,0 +1,31 @@
+.removeButton {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2e354b;
+  background: #91acd4;
+  border: 1px solid;
+  border-color: #91acd4;
+  right: -10px;
+  transition: all 0.5s;
+  top: -8px;
+  z-index: 1000;
+  &:hover {
+    background-color: rgb(131, 246, 177);
+    border-color: rgb(131, 246, 177);
+    color: #232a3b;
+  }
+}
+
+.previewContainer {
+  position: relative;
+}
+.preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 15px;
+}

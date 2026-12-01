@@ -1,0 +1,41 @@
+image: node:latest
+
+cache: 
+    key: cache-for-my-task-${CI_COMMIT_REF_SLUG}
+    paths: 
+        - node_modules/
+        
+stages:
+    - build
+    - deploy
+
+build_frontend: 
+    artifacts:
+        paths: 
+            - build
+    only:
+        - dev
+        - master
+    stage: build
+    script: 
+    - yarn install
+    - unset CI
+    - yarn run build
+    - echo "Build frontend app"
+    
+deploy_staging: 
+    only:
+        - dev
+        - master
+    stage: deploy
+    before_script:
+    - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client git -y )'
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan -p 1190 165.22.205.241 > ~/.ssh/known_hosts
+    script: 
+    - ls
+    - echo "Deploy to staging server"
+    - scp -P1190 -r ./build/* root@165.22.205.241:/home/devzig/sites/zigzagdev.xyz/sb/

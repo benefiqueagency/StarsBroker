@@ -1,0 +1,61 @@
+@import '../../constants/styles';
+
+.Tabs {
+  :global {
+    .ant-tabs-ink-bar {
+      display: none;
+    }
+    .ant-tabs-nav {
+      padding: 28px 0 50px;
+      background: $primary;
+      color: $secondary;
+      border-radius: 10px;
+      border-right: 3px solid rgba($secondary, .2);
+      overflow: hidden;
+    }
+    .ant-tabs-tab {
+      width: 131px;
+      padding: 0 !important;
+      margin: 0 !important;
+      font-family: GilroyBold, sans-serif;
+      font-size: 14px;
+      text-align: center;
+      &:hover {
+        background: rgba(145, 172, 212, 0.2);
+      }
+      .ant-tabs-tab-btn {
+        color: $secondary;
+        margin: auto;
+      }
+    }
+    .ant-tabs-tab-active {
+      background: rgba(145, 172, 212, 0.1);
+      .ant-tabs-tab-btn {
+        color: $light-gray;
+        margin: auto;
+      }
+    }
+     .ant-tabs-content-holder {
+      border-left: none !important;
+    }
+    .ant-tabs-nav-more {
+      display: none;
+    }
+  }
+}
+.Badge {
+  :global {
+    .ant-badge-count {
+      width: 26px;
+      height: 20px;
+      top: 5px;
+      right: 5px;
+      background: $green;
+      color: #424869;
+      font-size: 14px;
+      font-family: GilroyBold, sans-serif;
+      border: none;
+      box-shadow: none;
+    }
+  }              
+}

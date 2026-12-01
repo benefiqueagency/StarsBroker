@@ -1,0 +1,27 @@
+.Modal {
+  :global {
+    .ant-modal-content {
+      margin: auto;
+      max-width: 362px;
+      background: linear-gradient(177.76deg, #2e354b 0%, #30374c 100%);
+      border-radius: 10px;
+      @media screen and (max-width: 768px) {
+        
+      }
+    }
+    .ant-modal-body {
+      padding: 28px;
+      padding-top: 22px;
+      background: linear-gradient(177.76deg, #2e354b 0%, #30374c 100%);
+      box-shadow: 25px 25px 50px rgba(24, 28, 38, 0.5);
+      text-align: center;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .ant-modal-close-x {
+      width: 40px;
+      height: 40px;
+      line-height: 38px;
+    }
+  }
+}

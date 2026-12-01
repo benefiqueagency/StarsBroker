@@ -1,0 +1,15 @@
+@import '../../constants/styles.scss';
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: $light-gray;
+  color: #272c44;
+  font-family: GilroyBold;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 100%;
+  text-transform: capitalize;
+  border-radius: 0 0 5px 5px;
+}

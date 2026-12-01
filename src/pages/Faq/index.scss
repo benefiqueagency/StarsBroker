@@ -1,0 +1,60 @@
+h1 {
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 37px;
+  text-align: center;
+  color: #EEEEEE;
+}
+
+.collapseWprapp {
+  background: transparent;
+  border-bottom: 1px solid rgba(#eeee, .1);
+}
+
+.ant-collapse-borderless > .ant-collapse-item {
+  border: none;
+}
+
+.ant-collapse-header {
+  color: #EEEEEE;
+  opacity: 0.5;
+  font-family: Gilroy;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.ant-collapse-item-active .ant-collapse-header  {
+  opacity: 1;
+}
+
+.ant-collapse-item {
+  border: 0;
+  padding: 15px 0;
+}
+
+.ant-collapse-content-box {
+  font-family: Gilroy;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 16px;
+  line-height: 170%;
+  color: #EEEEEE;
+  opacity: 0.7;
+  
+}
+
+.ant-collapse > .ant-collapse-item > .ant-collapse-header .ant-collapse-arrow svg {
+  width: 45px;
+  height: 24px;
+  opacity: 0.5;
+  fill: #EEEEEE;
+}
+
+
+.ant-collapse > .ant-collapse-item-active > .ant-collapse-header .ant-collapse-arrow svg {
+  opacity: 1;
+}

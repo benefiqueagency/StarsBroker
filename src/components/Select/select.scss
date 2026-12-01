@@ -1,0 +1,42 @@
+.dark-select {
+  min-width: 250px;
+  &.ant-select-multiple {
+    .ant-select-selector {
+      .ant-select-selection-item {
+        background: #232a3b;
+        .ant-select-selection-item-remove {
+          color: #EEEEEE !important;
+        }
+      }
+    }
+  }
+  .ant-select-selector {
+    transition: all .3s;
+    background: #3C4561 !important;
+    border-color: transparent !important;
+    .ant-select-selection-item {
+      border-color: transparent !important;
+    }
+    &:hover {
+      background-color: #4D5A78 !important;
+    }
+  }
+  .ant-select-arrow {
+    color: #EEEEEE !important;
+  }
+}
+
+.ant-select-dropdown {
+  background: #3C4561;
+  .anticon-check {
+    color: #EEEEEE !important;
+  }
+  .ant-select-item{
+    &.ant-select-item-option-selected {
+      background-color: rgba(145, 172, 212, 0.2);
+    }
+    &.ant-select-item-option-active {
+      background-color: rgba(145, 172, 212, 0.3);
+    }
+  }
+}

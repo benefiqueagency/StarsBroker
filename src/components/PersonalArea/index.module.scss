@@ -1,0 +1,186 @@
+@import '../../constants/styles';
+
+.SiderTop {
+  display: flex;
+  align-items: center;
+  padding-top: 30px;
+  padding-left: 65px;
+}
+
+.LeftSideLabel {
+  font-family: GilroyRegular;
+  margin-bottom: 8px;
+  * label {
+    color: $secondary;
+    display: initial;
+    &:before {
+      content: '' !important;
+    }
+  }
+  &:global {
+    & > .ant-form-item-control {
+      .ant-form-item-explain{
+        margin-bottom: 4px;
+        margin-left: 4px;
+      }
+    }
+    &.ant-form-item-has-error {
+      * input {
+        color: $red
+      }
+    }
+  }
+}
+
+.Avatar {
+  width: 60px;
+  height: 60px;
+  background-image: url('../../assets/img/diagram.png');
+  background-size: cover;
+  position: relative;
+  margin-top: 8px;
+  img {
+    position: absolute;
+    top: 11px;
+    left: 6px;
+    border: 1px solid $primary-light;
+    border-radius: 50%;
+    height: 42px;
+    width: 42px;
+  }
+}
+
+.LeftSideInput {
+  height: 40px;
+  color: $light-gray;
+  background-color: $primary-light;
+  border-color: $primary-light;
+  padding-left: 21px;
+  font-family: GilroyMedium;
+  input {
+    border: none;
+    background-color: $primary-light;
+    &:hover, &:active {
+      background-color: $primary-light;
+    }
+  }
+  &:global {
+    & > .ant-input {
+      padding-left: 9px !important;
+    }
+  }
+  &:hover, &:active, &:disabled {
+    border-color: $primary-light;
+    background-color: $primary-light;
+    input {
+      background-color: $primary-light;
+    }
+  }
+}
+
+.Title {
+  font-family: GilroyBold;
+  font-size: 22px;
+}
+
+.VerifyMobile {
+  width: 162px;
+  height: 52px;
+  background: $primary-light;
+  font-family: GilroyMedium;
+  font-size: 22px;
+  color: $light-gray;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  margin: 0 auto;
+  margin-top: 11px;
+}
+
+.RightSide {
+  color: $secondary;
+  display: flex;
+}
+
+.SecondHalf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
+  padding-top: 76px;
+}
+
+.GreenDotted {
+  @extend .Dotted;
+  display: inline-block;
+  float: none !important;
+  color: $green !important;
+  margin-top: 0;
+  &:hover {
+    cursor: pointer;
+    color: $green;
+    opacity: 0.5;
+  }
+}
+
+.Save {
+  background: $green;
+  color: $primary-light;
+  border-radius: 5555px;
+  height: 42px;
+  width: 219px;
+  box-shadow: rgba(131, 246, 177, 0.6) 0px 15px 40px -12px;
+  font-family: MontserratBold;
+  &:hover {
+    background: $green-hover;
+    color: $primary-light;
+    box-shadow: rgba(79,242,144, 0.6) 0px 15px 40px -12px;
+  }
+  &:active, &:focus {
+    color: $primary-light;
+    background: $green-active;
+    border-color: $green-active;
+    box-shadow: rgba(79,242,144, 0.6) 0px 15px 40px -12px;
+  }
+  &:disabled {
+    background: $green-disabled;
+    border-color: $green-disabled;
+    opacity: 0.5;
+    box-shadow: rgba(79,242,144, 0.5) 0px 15px 40px -12px;
+    &:hover {
+      background: $green-disabled;
+      border-color: $green-disabled;
+      opacity: 0.5;
+      box-shadow: rgba(79,242,144, 0.5) 0px 15px 40px -12px;
+    }
+  }
+}
+
+.Dotted {
+  color: $dashed-link;
+  text-transform: uppercase;
+  float: right;
+  margin-top: 15px;
+  border-bottom: 1px dotted;
+  font-family: GilroyBold;
+  font-size: 12px;
+  &:hover {
+    cursor: pointer;
+    color: $dashed-link-hover;
+  }
+}
+
+.BoxSpacing {
+  margin: 60px 0;
+}
+
+.CopyToClipBoard {
+  display: flex;
+  margin-left: 8px;
+  &:hover {
+    cursor: pointer;
+  }
+}

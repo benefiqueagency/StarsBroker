@@ -1,0 +1,103 @@
+@import '../constants/styles';
+
+body {
+  background: #232a3b;
+}
+
+
+.Modal {
+  padding-bottom: 0;
+  &:global {
+    > .ant-modal-content {
+      background: $primary;
+      border: 3px solid $primary-light;
+      border-radius: 10px;
+    }
+  }
+}
+
+.ModalButtonLogin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $secondary;
+  border: 1px solid $secondary;
+  border-radius: 5px;
+  height: 40px;
+  width: 106px;
+  font-family: MontserratBold;
+  &:global {
+    & > svg {
+      path {
+        fill: $secondary;
+      }
+    }
+  }
+
+  &:focus, &:hover {
+    color: $black;
+    background: $secondary-hover;
+    border-color: $secondary-hover;
+    &:global {
+      & > svg {
+        path {
+          fill: $black;
+        }
+      }
+    }
+  }
+  &:active {
+    color: $secondary-active;
+  }
+}
+
+.ModalButtonRegister {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $secondary;
+  border: 1px solid $secondary;
+  border-radius: 5px;
+  height: 40px;
+  width: 158px;
+  font-family: MontserratBold;
+  margin-left: 8px;
+  &:global {
+    & > svg {
+      path {
+        fill: $secondary;
+      }
+    }
+  }
+
+  &:focus, &:hover {
+    color: $black;
+    background: $secondary-hover;
+    border-color: $secondary-hover;
+    &:global {
+      & > svg {
+        path {
+          fill: $black;
+        }
+      }
+    }
+  }
+  &:active {
+    color: $secondary-active;
+  }
+}
+
+.Active {
+  background: $secondary-hover;
+  color: $black;
+  &:global {
+    & > svg {
+      path {
+        fill: $black;
+      }
+    }
+  }
+  &:active {
+    color: $secondary-active;
+  }
+}
