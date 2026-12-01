@@ -14,9 +14,9 @@ const HomePage = () => {
 	return (
 		<div>
 			<TopBar />
-			<section style={{ padding: '129px 235px 0' }}>
-				<Row justify='center' align='middle'>
-					<Col lg={10}>
+			<section className='home-section home-hero'>
+				<Row justify='center' align='middle' gutter={[32, 32]}>
+					<Col xs={24} lg={10}>
 						<h1 className='hero__title'>Через трейдинг к звездам!</h1>
 						<p className='hero__description'>
 							Зарегистрируйтесь и получите 10 000 $ на демо-счет.
@@ -31,7 +31,7 @@ const HomePage = () => {
 							<img className='img-responsive' src={payments} alt='Payments' />
 						</div>
 					</Col>
-					<Col lg={14}>
+					<Col xs={24} lg={14}>
 						<img
 							className='img-responsive'
 							src={pcImage}
@@ -40,11 +40,11 @@ const HomePage = () => {
 					</Col>
 				</Row>
 			</section>
-			<section style={{ padding: '0 235px' }}>
+			<section className='home-section'>
 				<h2>3 простых шага!</h2>
 
-				<Row>
-					<Col lg={8}>
+				<Row gutter={[24, 24]}>
+					<Col xs={24} md={8}>
 						<div className='homeBox'>
 							<img className='img-responsive' src={homeBox1} alt='Обучайтесь' />
 							<h3>Обучайтесь</h3>
@@ -54,7 +54,7 @@ const HomePage = () => {
 							</p>
 						</div>
 					</Col>
-					<Col lg={8}>
+					<Col xs={24} md={8}>
 						<div className='homeBox'>
 							<img
 								className='img-responsive'
@@ -68,7 +68,7 @@ const HomePage = () => {
 							</p>
 						</div>
 					</Col>
-					<Col lg={8}>
+					<Col xs={24} md={8}>
 						<div className='homeBox'>
 							<img
 								className='img-responsive'
@@ -83,9 +83,11 @@ const HomePage = () => {
 						</div>
 					</Col>
 				</Row>
-				<Button type='primary' className='start-trading primary-btn'>
-					Начать торговлю
-				</Button>
+				<div className='home-cta'>
+					<Button type='primary' className='start-trading primary-btn'>
+						Начать торговлю
+					</Button>
+				</div>
 			</section>
 			{/* <section style={{ padding: '0 235px' }}>
 
@@ -94,8 +96,8 @@ const HomePage = () => {
 	</section> */}
 
 			<section
-				className='moneyBg-section'
-				style={{ padding: '0 235px', background: `url(${moneybg})` }}
+				className='home-section moneyBg-section'
+				style={{ backgroundImage: `url(${moneybg})` }}
 			>
 				<img
 					className='img-responsive'
@@ -107,10 +109,12 @@ const HomePage = () => {
 					Даже самые успешные инвесторы когда-то были новичками. Правильный
 					старт даст вам быстрее узнать все секреты финансовых рынков.
 				</p>
+				<div className='home-cta'>
+					<Button type='primary' className='start-trading primary-btn'>
+						Начать торговлю
+					</Button>
+				</div>
 			</section>
-			<Button type='primary' className='start-trading primary-btn'>
-				Начать торговлю
-			</Button>
 			<FooterBar />
 		</div>
 	);

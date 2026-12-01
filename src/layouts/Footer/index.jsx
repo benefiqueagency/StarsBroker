@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Layout, Menu } from 'antd';
+import { Layout } from 'antd';
 import Pay from '../../assets/img/pay.png';
 
 import AgreeBoxModal from '../../components/AgreeBoxModal';
@@ -28,13 +28,7 @@ const FooterBar = ({ props }) => {
 					<InstagramIcon />
 				</div>
 			</div>
-			<div
-				style={{
-					marginTop: 36,
-					textAlign: 'center',
-					width: 720,
-				}}
-			>
+			<div className={styles.Notice}>
 				Мы никогда не названиваем нашим клиентам. Если вам нужна помощь, то вы
 				всегда можете написать в чат поддержки или на наш адрес электронной
 				почты{' '}
@@ -45,57 +39,37 @@ const FooterBar = ({ props }) => {
 					help@starsbinary.com
 				</span>
 			</div>
-			<div style={{ marginTop: 40 }}>
-				<Menu mode='horizontal' className={styles.FooterMenu}>
-					<Menu.Item
-						key='1'
-						className={styles.MenuItem}
-						onClick={() =>
-							setModal({ showModal: true, title: 'Договор публичной оферты' })
-						}
-					>
-						Договор публичной оферты
-					</Menu.Item>
-					<Menu.Item
-						key='2'
-						className={styles.MenuItem}
-						onClick={() =>
-							setModal({
-								showModal: true,
-								title: 'Политика конфиденциальности',
-							})
-						}
-					>
-						Политика конфиденциальности
-					</Menu.Item>
-					<Menu.Item
-						key='3'
-						className={styles.MenuItem}
-						onClick={() =>
-							setModal({ showModal: true, title: 'Предупреждение о риске' })
-						}
-					>
-						Предупреждение о риске
-					</Menu.Item>
-					<Menu.Item
-						key='4'
-						className={styles.MenuItem}
-						onClick={() =>
-							setModal({ showModal: true, title: 'Партнерская программа' })
-						}
-					>
-						Партнерская программа
-					</Menu.Item>
-				</Menu>
-			</div>
-			<div
-				style={{
-					height: 1,
-					background: 'rgb(102 106 114)',
-					width: '107.5%',
-					marginTop: 50,
-				}}
-			/>
+			<nav className={styles.FooterLinks}>
+				<button
+					type='button'
+					className={styles.FooterLink}
+					onClick={() => setModal({ showModal: true, title: 'Договор публичной оферты' })}
+				>
+					Договор публичной оферты
+				</button>
+				<button
+					type='button'
+					className={styles.FooterLink}
+					onClick={() => setModal({ showModal: true, title: 'Политика конфиденциальности' })}
+				>
+					Политика конфиденциальности
+				</button>
+				<button
+					type='button'
+					className={styles.FooterLink}
+					onClick={() => setModal({ showModal: true, title: 'Предупреждение о риске' })}
+				>
+					Предупреждение о риске
+				</button>
+				<button
+					type='button'
+					className={styles.FooterLink}
+					onClick={() => setModal({ showModal: true, title: 'Партнерская программа' })}
+				>
+					Партнерская программа
+				</button>
+			</nav>
+			<div className={styles.Divider} />
 			<div style={{ marginTop: 31, marginBottom: 41 }}>
 				<img src={Pay} alt='pay' />
 			</div>
