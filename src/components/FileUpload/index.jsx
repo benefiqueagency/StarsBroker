@@ -1,6 +1,6 @@
 import React from 'react';
-import { Mutation } from 'react-apollo';
-import gql from 'graphql-tag';
+import { Mutation } from '@apollo/client/react/components';
+import { gql } from '@apollo/client';
 
 export const UPLOAD_FILE = gql`
 	mutation uploadFile($file: Upload!) {

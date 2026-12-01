@@ -6,8 +6,8 @@ import { API_KEYS } from '../../constants';
 import { EmailIcon, PasswordIcon } from '../../assets/icons';
 import styles from './index.module.scss';
 import ForgotPassword from '../ForgotPassword';
-import gql from 'graphql-tag';
-import { useLazyQuery } from '@apollo/react-hooks';
+import { gql } from '@apollo/client';
+import { useLazyQuery } from '@apollo/client';
 import { useHistory } from 'react-router-dom';
 
 const GET_USER_INFO = gql`

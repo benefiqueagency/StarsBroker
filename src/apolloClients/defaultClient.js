@@ -1,11 +1,9 @@
-import ApolloClient from 'apollo-client';
-import { ApolloLink } from 'apollo-link';
+import { ApolloClient, ApolloLink, InMemoryCache } from '@apollo/client';
 import { createUploadLink } from 'apollo-upload-client';
 import errorLink from './additional/errorLink';
 import { BASE_URL } from '../constants';
-import { InMemoryCache } from 'apollo-cache-inmemory';
 
-const httpLink = new createUploadLink({ uri: BASE_URL });
+const httpLink = createUploadLink({ uri: BASE_URL });
 
 const link = ApolloLink.from([errorLink, httpLink]);
 const cache = new InMemoryCache();

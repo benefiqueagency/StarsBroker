@@ -1,12 +1,8 @@
 import React from 'react';
-import { IntlProvider, addLocaleData } from 'react-intl';
+import { IntlProvider } from 'react-intl';
 import { DEFAULT_LANGUAGE } from '../constants';
-import en from 'react-intl/locale-data/en';
-import ru from 'react-intl/locale-data/ru';
 import enMessages from '../languageProvider/locales/en_US.json';
 import ruMessages from '../languageProvider/locales/ru_RU.json';
-
-addLocaleData([...en, ...ru]);
 
 const Context = React.createContext();
 

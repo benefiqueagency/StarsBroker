@@ -1,4 +1,4 @@
-image: node:latest
+image: node:22
 
 cache: 
     key: cache-for-my-task-${CI_COMMIT_REF_SLUG}
@@ -18,9 +18,8 @@ build_frontend:
         - master
     stage: build
     script: 
-    - yarn install
-    - unset CI
-    - yarn run build
+    - npm ci
+    - npm run build
     - echo "Build frontend app"
     
 deploy_staging: 

@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Button, Form, Input } from 'antd';
 import styles from './index.module.scss';
 import { PasswordIcon } from '../../assets/icons';
-import gql from 'graphql-tag';
-import { useMutation } from '@apollo/react-hooks';
+import { gql } from '@apollo/client';
+import { useMutation } from '@apollo/client';
 
 const UPDATE_PASSWORD = gql`
 	mutation updateUserPass($newpasscode: String!, $newpass: String!) {

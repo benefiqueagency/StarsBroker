@@ -7,8 +7,8 @@ import { CheckMarkIcon, CopyIcon } from '../../assets/icons';
 import { DeleteOutlined } from '@ant-design/icons';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import styles from './index.module.scss';
-import { useMutation } from '@apollo/react-hooks';
-import gql from 'graphql-tag';
+import { useMutation } from '@apollo/client';
+import { gql } from '@apollo/client';
 import FourThousandOneClient from '../../apolloClients/ForThousandOne';
 
 export const UPLOAD_FILE = gql`
