@@ -6,8 +6,8 @@ import FooterBar from '../Footer';
 
 import styles from './index.module.scss';
 import { useHistory } from 'react-router-dom';
-import gql from 'graphql-tag';
-import { useLazyQuery } from '@apollo/react-hooks';
+import { gql } from '@apollo/client';
+import { useLazyQuery } from '@apollo/client';
 import {
 	CopyIcon,
 	ExitIcon,

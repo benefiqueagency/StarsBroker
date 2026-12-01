@@ -3,7 +3,7 @@ import TransparentAsyncTable from '../TransparentAsyncTable';
 import { Typography } from 'antd';
 import styles from './index.module.scss';
 import { gql } from '@apollo/client';
-import { useQuery } from '@apollo/react-hooks';
+import { useQuery } from '@apollo/client';
 
 const GET_TRADES_HISTORY = gql`
 	query getTrades($token: String!, $type: String!) {

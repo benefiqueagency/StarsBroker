@@ -4,8 +4,8 @@ import styles from './index.module.scss';
 import { EmailIcon } from '../../assets/icons';
 import IntlMessages from '../../utils/intlMessages';
 import Login from '../Login';
-import gql from 'graphql-tag';
-import { useQuery } from '@apollo/react-hooks';
+import { gql } from '@apollo/client';
+import { useQuery } from '@apollo/client';
 
 const FORGOT_PASSWORD = gql`
 	query($email: String!) {

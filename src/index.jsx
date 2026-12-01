@@ -1,14 +1,10 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { createBrowserHistory as createHistory } from 'history';
+import { ApolloProvider } from '@apollo/client';
 import Router from './routes';
-import * as serviceWorker from './serviceWorker';
-import { ApolloProvider } from 'react-apollo';
 import { IntlProviderWrapper } from './config/intlContext';
 import defaultClient from './apolloClients/defaultClient';
-
-const history = createHistory();
 
 const path = window.location.pathname;
 if (path.includes('ref')) {
@@ -18,18 +14,12 @@ if (path.includes('ref')) {
 	window.location.replace(window.location.origin);
 }
 
-ReactDOM.render(
-	<BrowserRouter history={history}>
+createRoot(document.getElementById('root')).render(
+	<BrowserRouter>
 		<ApolloProvider client={defaultClient}>
 			<IntlProviderWrapper>
 				<Router />
 			</IntlProviderWrapper>
 		</ApolloProvider>
-	</BrowserRouter>,
-	document.getElementById('root')
+	</BrowserRouter>
 );
-
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: https://bit.ly/CRA-PWA
-serviceWorker.unregister();

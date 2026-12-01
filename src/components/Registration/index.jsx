@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useMutation, useQuery } from '@apollo/react-hooks';
+import { useMutation, useQuery } from '@apollo/client';
 import { Button, Modal, Checkbox, Form, Input } from 'antd';
 import ReCAPTCHA from 'react-google-recaptcha';
 import IntlMessages from '../../utils/intlMessages';
@@ -12,7 +12,7 @@ import {
 	SuccessIcon,
 } from '../../assets/icons';
 import styles from './index.module.scss';
-import gql from 'graphql-tag';
+import { gql } from '@apollo/client';
 import AgreeBoxModal from '../AgreeBoxModal';
 
 const REGISTER_USER = gql`

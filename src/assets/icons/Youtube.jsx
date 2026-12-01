@@ -12,7 +12,7 @@ const Youtube = (props) => (
 		<circle cx='18' cy='18' r='17.25' stroke='#EEEEEE' strokeWidth='1.5' />
 		<mask
 			id='mask0'
-			mask-type='alpha'
+			style={{ maskType: 'alpha' }}
 			maskUnits='userSpaceOnUse'
 			x='7'
 			y='7'

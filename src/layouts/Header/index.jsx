@@ -31,8 +31,8 @@ import FlagROM from '../../assets/flags/rom';
 import IntlMessages from '../../utils/intlMessages';
 import Login from '../../components/Login';
 import Registration from '../../components/Registration';
-import gql from 'graphql-tag';
-import { useMutation } from '@apollo/react-hooks';
+import { gql } from '@apollo/client';
+import { useMutation } from '@apollo/client';
 import { IntlContext } from '../../config/intlContext';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 

@@ -11,8 +11,8 @@ import Finances from './Tabs/Finances';
 import ChargeHistory from '../../components/PersonalArea/ChargeHistory';
 
 import { useHistory } from 'react-router-dom';
-import { useLazyQuery } from 'react-apollo';
-import gql from 'graphql-tag';
+import { useLazyQuery } from '@apollo/client';
+import { gql } from '@apollo/client';
 
 const CHECK_TOKEN = gql`
 	query getTrades($token: String!) {
