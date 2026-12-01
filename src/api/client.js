@@ -17,8 +17,8 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
 			method,
 			signal,
 			credentials: 'include',
-			headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
-			body: body !== undefined ? JSON.stringify(body) : undefined,
+			headers: body !== undefined && !(body instanceof FormData) ? { 'Content-Type': 'application/json' } : undefined,
+			body: body instanceof FormData ? body : body !== undefined ? JSON.stringify(body) : undefined,
 		});
 	} catch (err) {
 		if (err.name === 'AbortError') throw err;
@@ -42,4 +42,54 @@ export const authApi = {
 	changePassword: (currentPassword, newPassword) =>
 		api('/me/password', { method: 'POST', body: { currentPassword, newPassword } }),
 	updateMe: (body) => api('/me', { method: 'PATCH', body }),
+};
+
+const fileBody = (file) => {
+	const fd = new FormData();
+	fd.append('file', file);
+	return fd;
+};
+const qs = (params = {}) => {
+	const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== ''));
+	const s = new URLSearchParams(clean).toString();
+	return s ? `?${s}` : '';
+};
+
+export const cabinetApi = {
+	uploadAvatar: (file) => api('/me/avatar', { method: 'POST', body: fileBody(file) }),
+	removeAvatar: () => api('/me/avatar', { method: 'DELETE' }),
+	kyc: () => api('/kyc'),
+	uploadKyc: (kind, file) => api(`/kyc/documents/${kind}`, { method: 'POST', body: fileBody(file) }),
+	submitKyc: () => api('/kyc/submit', { method: 'POST' }),
+	tickets: () => api('/tickets'),
+	ticket: (id) => api(`/tickets/${id}`),
+	createTicket: (body) => api('/tickets', { method: 'POST', body }),
+	replyTicket: (id, message) => api(`/tickets/${id}/messages`, { method: 'POST', body: { message } }),
+	closeTicket: (id) => api(`/tickets/${id}/close`, { method: 'POST' }),
+	transactions: (params) => api(`/transactions${qs(params)}`),
+	withdraw: (body) => api('/withdrawals', { method: 'POST', body }),
+	cancelWithdrawal: (id) => api(`/withdrawals/${id}/cancel`, { method: 'POST' }),
+	trades: (params) => api(`/trades${qs(params)}`),
+	stats: (account) => api(`/trades/stats${qs({ account })}`),
+	leaders: (period) => api(`/leaders${qs({ period })}`),
+};
+
+export const adminApi = {
+	stats: () => api('/admin/stats'),
+	users: (params) => api(`/admin/users${qs(params)}`),
+	user: (id) => api(`/admin/users/${id}`),
+	updateUser: (id, body) => api(`/admin/users/${id}`, { method: 'PATCH', body }),
+	changeBalance: (id, body) => api(`/admin/users/${id}/balance`, { method: 'POST', body }),
+	decideKyc: (id, decision, note) => api(`/admin/users/${id}/kyc`, { method: 'POST', body: { decision, note } }),
+	documentUrl: (id, kind) => `${BASE}/admin/users/${id}/documents/${kind}`,
+	tickets: (params) => api(`/admin/tickets${qs(params)}`),
+	ticket: (id) => api(`/admin/tickets/${id}`),
+	replyTicket: (id, message) => api(`/admin/tickets/${id}/messages`, { method: 'POST', body: { message } }),
+	closeTicket: (id) => api(`/admin/tickets/${id}/close`, { method: 'POST' }),
+	withdrawals: (params) => api(`/admin/withdrawals${qs(params)}`),
+	decideWithdrawal: (id, decision, note) => api(`/admin/withdrawals/${id}`, { method: 'POST', body: { decision, note } }),
+	trades: (params) => api(`/admin/trades${qs(params)}`),
+	assets: () => api('/admin/assets'),
+	updateAsset: (symbol, body) => api(`/admin/assets/${symbol}`, { method: 'PATCH', body }),
+	log: (params) => api(`/admin/log${qs(params)}`),
 };

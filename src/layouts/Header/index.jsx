@@ -86,6 +86,9 @@ const TopBar = () => {
 					>
 						F.A.Q
 					</Menu.Item>
+					<Menu.Item key='4' className={styles.MenuItem} onClick={() => history.push('/leaders')}>
+						<IntlMessages id='nav.leaders' />
+					</Menu.Item>
 					<Menu.Item
 						key='3'
 						className={styles.MenuItemGreen}
@@ -120,8 +123,7 @@ const TopBar = () => {
 								})}
 								className={styles.NotAuthUser}
 							>
-								<img src={Avatar} alt='user' />
-								<div className={styles.Count}>02</div>
+								<img src={userDetail?.avatarUrl || Avatar} alt='user' style={{ objectFit: 'cover' }} />
 							</CircularProgressbarWithChildren>
 						</div>
 						<CaretDownOutlined
@@ -203,7 +205,7 @@ const TopBar = () => {
 									<img src={Vip} alt='vip' />
 								</span>
 								<span className={styles.FirstAvatar}>
-									<img src={Avatar} alt='avatar' />
+									<img src={userDetail?.avatarUrl || Avatar} alt='avatar' style={{ objectFit: 'cover' }} />
 								</span>
 								<span
 									style={{
@@ -263,6 +265,11 @@ const TopBar = () => {
 								style={{ background: '#2e354b' }}
 								className={styles.SecondSiderMenu}
 							>
+								{userDetail?.role === 'admin' && (
+									<Menu.Item key='0' onClick={() => history.push('/admin')}>
+										<SupportIcon /> <span style={{ marginLeft: 8 }}><IntlMessages id='menu.admin' /></span>
+									</Menu.Item>
+								)}
 								<Menu.Item key='1' onClick={() => history.push('/personal/')}>
 									<ProfileIcon /> <span style={{ marginLeft: 8 }}><IntlMessages id='menu.profile' /></span>
 								</Menu.Item>
@@ -278,7 +285,6 @@ const TopBar = () => {
 									onClick={() => history.push('/personal/finances/charge')}
 								>
 									<FinanceIcon /> <span style={{ marginLeft: 8 }}><IntlMessages id='menu.finances' /></span>
-									<div className={styles.MenuCount}>02</div>
 								</Menu.Item>
 								<Menu.Item
 									key='4'
@@ -310,7 +316,7 @@ const TopBar = () => {
 								// marginTop: 36,
 							}}
 						>
-							<img src={Avatar} alt='avatar' />
+							<img src={userDetail?.avatarUrl || Avatar} alt='avatar' style={{ objectFit: 'cover' }} />
 						</span>
 						<span
 							style={{
@@ -350,6 +356,9 @@ const TopBar = () => {
 							</Menu.Item>
 							<Menu.Item key='2' onClick={() => history.push('/faq')}>
 								F.A.Q
+							</Menu.Item>
+							<Menu.Item key='4' onClick={() => history.push('/leaders')}>
+								<IntlMessages id='nav.leaders' />
 							</Menu.Item>
 							<Menu.Item key='3' onClick={() => history.push('/bonuses')}>
 								<IntlMessages id='nav.bonuses' />
