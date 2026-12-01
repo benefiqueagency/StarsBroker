@@ -1,20 +1,27 @@
-import React, { useEffect, useState } from 'react';
-import { Route, Redirect } from 'react-router-dom';
+import React from 'react';
+import { Spin } from 'antd';
+import { Redirect, Route } from 'react-router-dom';
+import { useAuth } from '../../auth/AuthProvider';
 
-const isLoggedIn = () => {
-	const token = localStorage.getItem('token');
-
-	return !!token;
-};
-
-const PrivateRoute = ({ component: Component, path, ...rest }) => {
+const PrivateRoute = ({ component: Component, ...rest }) => {
+	const { user, loading } = useAuth();
 	return (
 		<Route
 			{...rest}
-			path={path}
-			render={(props) =>
-				isLoggedIn() ? <Component {...props} /> : <Redirect path='/' />
-			}
+			render={(props) => {
+				if (loading) {
+					return (
+						<div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#232a3b' }}>
+							<Spin size='large' />
+						</div>
+					);
+				}
+				if (!user) {
+					const next = props.location.pathname + props.location.search;
+					return <Redirect to={`/login?next=${encodeURIComponent(next)}`} />;
+				}
+				return <Component {...props} />;
+			}}
 		/>
 	);
 };

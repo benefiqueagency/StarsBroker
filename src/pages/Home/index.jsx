@@ -9,23 +9,35 @@ import homeBox1 from '../../assets/img/homeBox1.svg';
 import homeBox2 from '../../assets/img/homeBox2.svg';
 import homeBox3 from '../../assets/img/homeBox3.svg';
 import moneybg from '../../assets/img/moneyBg.png';
+import { FormattedMessage, useIntl } from 'react-intl';
+import { useHistory, useLocation } from 'react-router-dom';
+import { useAuth } from '../../auth/AuthProvider';
+
+const T = (id) => <FormattedMessage id={id} />;
 
 const HomePage = () => {
+	const intl = useIntl();
+	const history = useHistory();
+	const location = useLocation();
+	const { user } = useAuth();
+	const start = () =>
+		user ? history.push('/personal') : history.push({ pathname: '/register', state: { background: location } });
+	const cta = (
+		<Button type='primary' className='start-trading primary-btn' onClick={start}>
+			{T('home.cta')}
+		</Button>
+	);
+	const alt = (id) => intl.formatMessage({ id });
+
 	return (
 		<div>
 			<TopBar />
 			<section className='home-section home-hero'>
 				<Row justify='center' align='middle' gutter={[32, 32]}>
 					<Col xs={24} lg={10}>
-						<h1 className='hero__title'>Через трейдинг к звездам!</h1>
-						<p className='hero__description'>
-							Зарегистрируйтесь и получите 10 000 $ на демо-счет.
-							Совершенствуйте навыки торговли на инновационной платформе Stars
-							Binary.
-						</p>
-						<Button type='primary' className='start-trading primary-btn'>
-							Начать торговлю
-						</Button>
+						<h1 className='hero__title'>{T('home.hero.title')}</h1>
+						<p className='hero__description'>{T('home.hero.text')}</p>
+{cta}
 
 						<div className='payment-systems'>
 							<img className='img-responsive' src={payments} alt='Payments' />
@@ -35,23 +47,20 @@ const HomePage = () => {
 						<img
 							className='img-responsive'
 							src={pcImage}
-							alt='Через трейдинг к звездам!'
+							alt={alt('home.hero.title')}
 						/>
 					</Col>
 				</Row>
 			</section>
 			<section className='home-section'>
-				<h2>3 простых шага!</h2>
+				<h2>{T('home.steps.title')}</h2>
 
 				<Row gutter={[24, 24]}>
 					<Col xs={24} md={8}>
 						<div className='homeBox'>
-							<img className='img-responsive' src={homeBox1} alt='Обучайтесь' />
-							<h3>Обучайтесь</h3>
-							<p>
-								Выберите для себя лучшую торговую стратегию и получите до 92%
-								прибыли за 60 секунд!
-							</p>
+							<img className='img-responsive' src={homeBox1} alt={alt('home.step1.title')} />
+							<h3>{T('home.step1.title')}</h3>
+							<p>{T('home.step1.text')}</p>
 						</div>
 					</Col>
 					<Col xs={24} md={8}>
@@ -59,13 +68,10 @@ const HomePage = () => {
 							<img
 								className='img-responsive'
 								src={homeBox2}
-								alt='Тренируйтесь'
+								alt={alt('home.step2.title')}
 							/>
-							<h3>Тренируйтесь</h3>
-							<p>
-								Вы всегда можете совершенствовать навыки торговли на Учебном
-								счете. Когда будете готовы, переходите на реальный счет.
-							</p>
+							<h3>{T('home.step2.title')}</h3>
+							<p>{T('home.step2.text')}</p>
 						</div>
 					</Col>
 					<Col xs={24} md={8}>
@@ -73,28 +79,17 @@ const HomePage = () => {
 							<img
 								className='img-responsive'
 								src={homeBox3}
-								alt='Зарабатывайте'
+								alt={alt('home.step3.title')}
 							/>
-							<h3>Зарабатывайте!</h3>
-							<p>
-								На платформе Stars Binary вы сможете зарабатывать в любое время
-								и в любом месте.
-							</p>
+							<h3>{T('home.step3.title')}</h3>
+							<p>{T('home.step3.text')}</p>
 						</div>
 					</Col>
 				</Row>
 				<div className='home-cta'>
-					<Button type='primary' className='start-trading primary-btn'>
-						Начать торговлю
-					</Button>
+{cta}
 				</div>
 			</section>
-			{/* <section style={{ padding: '0 235px' }}>
-
-		<h2><span className="text-green">STARS Broker</span> это всегда просто и выгодно!</h2>
-
-	</section> */}
-
 			<section
 				className='home-section moneyBg-section'
 				style={{ backgroundImage: `url(${moneybg})` }}
@@ -102,17 +97,12 @@ const HomePage = () => {
 				<img
 					className='img-responsive'
 					src={pcImage}
-					alt='Через трейдинг к звездам!'
+					alt={alt('home.hero.title')}
 				/>
-				<h2>Попробуйте прямо сейчас!</h2>
-				<p>
-					Даже самые успешные инвесторы когда-то были новичками. Правильный
-					старт даст вам быстрее узнать все секреты финансовых рынков.
-				</p>
+				<h2>{T('home.try.title')}</h2>
+				<p>{T('home.try.text')}</p>
 				<div className='home-cta'>
-					<Button type='primary' className='start-trading primary-btn'>
-						Начать торговлю
-					</Button>
+{cta}
 				</div>
 			</section>
 			<FooterBar />

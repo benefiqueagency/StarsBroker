@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 
 import Vip from '../../assets/img/vip.png';
 import Avatar from '../../assets/img/avatar.png';
@@ -7,34 +7,13 @@ import { CheckMarkIcon, CopyIcon } from '../../assets/icons';
 import { DeleteOutlined } from '@ant-design/icons';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import styles from './index.module.scss';
-import { useMutation } from '@apollo/client';
-import { gql } from '@apollo/client';
-import FourThousandOneClient from '../../apolloClients/ForThousandOne';
+import { FormattedMessage } from 'react-intl';
+import { useAuth } from '../../auth/AuthProvider';
 
-export const UPLOAD_FILE = gql`
-	mutation singleUpload($file: Upload!, $token: String!, $imgtype: String!) {
-		singleUpload(file: $file, token: $token, imgtype: $imgtype) {
-			filename
-		}
-	}
-`;
-
-const Person = ({ userDetail, staticView = false }) => {
+const Person = ({ staticView = false }) => {
+	const { user: userDetail } = useAuth();
 	const fileUploadInputRef = useRef();
-	const [file, setCoverFile] = useState(null);
-	const [cover, setCover] = useState(Avatar);
-	const [token, setToken] = useState('');
-	const [imgtype, setImgtype] = useState('');
-	const [copied, setCopySuccess] = useState(false);
-	console.log(file, '++++++++++++++++++++');
-	const [uploadGQL] = useMutation(UPLOAD_FILE, {
-		client: FourThousandOneClient,
-		variables: {
-			file: file,
-			token: token,
-			imgtype: imgtype,
-		},
-	});
+	const [, setCopySuccess] = useState(false);
 	const [base64, setBase64] = useState('');
 	const [isRemovedImage, setIsRemovedImage] = useState(false);
 
@@ -51,19 +30,7 @@ const Person = ({ userDetail, staticView = false }) => {
 				};
 			}
 		}
-		const token = localStorage.getItem('token');
-		const imgtype = 'a';
-		const file = files[0];
-		setImgtype(imgtype);
-		setToken(token);
-		setCoverFile(file);
 	};
-
-	useEffect(() => {
-		if (file !== null) {
-			uploadGQL({ variables: { file, token, imgtype } });
-		}
-	}, [file]);
 
 	const removeImage = () => {
 		setBase64('');
@@ -97,7 +64,7 @@ const Person = ({ userDetail, staticView = false }) => {
 							className={styles.Dotted}
 							onClick={() => fileUploadInputRef.current.click()}
 						>
-							Загрузить аватар
+							<FormattedMessage id='profile.uploadAvatar' />
 						</span>
 						<input
 							ref={fileUploadInputRef}
@@ -129,7 +96,7 @@ const Person = ({ userDetail, staticView = false }) => {
 				>
 					<span>ID {userDetail && userDetail.id}</span>
 					<CopyToClipboard
-						text={userDetail && userDetail.id}
+						text={String(userDetail ? userDetail.id : '')}
 						onCopy={() => setCopySuccess(true)}
 					>
 						<span className={styles.CopyToClipBoard}>
@@ -139,11 +106,11 @@ const Person = ({ userDetail, staticView = false }) => {
 				</span>
 				<span style={{ color: '#91ACD4' }}>
 					<img src={Vip} alt='vip' />{' '}
-					<span style={{ marginLeft: 8 }}>до 24.12.2020</span>
+					<span style={{ marginLeft: 8, textTransform: 'uppercase' }}>{userDetail && userDetail.status}</span>
 				</span>
-				{!staticView && (
+				{!staticView && userDetail && userDetail.emailVerified && (
 					<span style={{ color: '#83F6B1', paddingTop: 5 }}>
-						<CheckMarkIcon /> VERIFIED
+						<CheckMarkIcon /> <FormattedMessage id='profile.emailVerified' />
 					</span>
 				)}
 			</div>

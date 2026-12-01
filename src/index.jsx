@@ -1,25 +1,29 @@
 import React from 'react';
+import 'antd/dist/antd.less';
+import './styles/global.scss';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { ApolloProvider } from '@apollo/client';
 import Router from './routes';
 import { IntlProviderWrapper } from './config/intlContext';
-import defaultClient from './apolloClients/defaultClient';
+import { AuthProvider } from './auth/AuthProvider';
 
-const path = window.location.pathname;
-if (path.includes('ref')) {
-	const referral = path.split('/').slice(-1);
-	const num = referral[0].replace(/^\D+/g, '');
-	localStorage.setItem('ref', num);
-	window.location.replace(window.location.origin);
+// Referral links look like /ref123: remember the referrer and land on the home page.
+const refMatch = /^\/ref(\d+)\/?$/.exec(window.location.pathname);
+if (refMatch) {
+	try {
+		localStorage.setItem('ref', refMatch[1]);
+	} catch {
+		// ignore
+	}
+	window.history.replaceState(null, '', '/');
 }
 
 createRoot(document.getElementById('root')).render(
 	<BrowserRouter>
-		<ApolloProvider client={defaultClient}>
-			<IntlProviderWrapper>
+		<IntlProviderWrapper>
+			<AuthProvider>
 				<Router />
-			</IntlProviderWrapper>
-		</ApolloProvider>
-	</BrowserRouter>
+			</AuthProvider>
+		</IntlProviderWrapper>
+	</BrowserRouter>,
 );

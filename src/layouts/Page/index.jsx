@@ -5,6 +5,7 @@ import TopBar from '../Header';
 import FooterBar from '../Footer';
 
 import styles from './index.module.scss';
+import { BRAND } from '../../constants';
 
 const { Content } = Layout;
 
@@ -41,7 +42,7 @@ const Page = ({ ...props }) => {
 						onClick={() => history.push('/')}
 						style={{ cursor: 'pointer' }}
 					>
-						STARS Broker
+						{BRAND}
 					</Breadcrumb.Item>
 					{crumbItems.map((crumbItem, index) => (
 						<Breadcrumb.Item

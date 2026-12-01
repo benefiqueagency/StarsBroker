@@ -1,7 +1,5 @@
 import React from 'react';
 
-import { useHistory } from 'react-router-dom';
-
 import styles from '../index.module.scss';
 
 import Person from '../../../components/PersonalArea/Person';
@@ -9,8 +7,6 @@ import ContactForm from '../../../components/PersonalArea/ContactForm';
 import VerificationSteps from '../../../components/PersonalArea/VerificationSteps';
 
 const Profile = () => {
-	const history = useHistory();
-
 	return (
 		<div className={styles.containerWrapperDuo}>
 			<div
@@ -23,7 +19,7 @@ const Profile = () => {
 					borderBottomLeftRadius: '5px',
 				}}
 			>
-				<Person userDetail={history.location.state} />
+				<Person />
 				<ContactForm />
 			</div>
 			<div

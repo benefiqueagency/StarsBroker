@@ -1,0 +1,81 @@
+@import '../../constants/styles';
+
+.Wrap {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.Nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-self: start;
+  position: sticky;
+  top: 24px;
+  a {
+    color: $secondary;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: GilroyMedium;
+    &:hover {
+      color: $white;
+      background: $primary-light;
+    }
+  }
+  @media (max-width: 900px) {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.Active {
+  color: $primary-dark !important;
+  background: $green !important;
+}
+
+.Doc {
+  background: $primary;
+  border: 3px solid $primary-light;
+  border-radius: 10px;
+  padding: 32px;
+  color: rgba(238, 238, 238, 0.8);
+  font-family: GilroyRegular;
+  font-size: 15px;
+  line-height: 1.6;
+  @media (max-width: 600px) {
+    padding: 20px 16px;
+  }
+  h1,
+  h2 {
+    text-align: left;
+  }
+  h1 {
+    font-family: GilroyBold;
+    font-size: 28px;
+    color: $light-gray;
+    margin-bottom: 4px;
+  }
+  h2 {
+    font-family: GilroyBold;
+    font-size: 18px;
+    color: $light-gray;
+    margin: 24px 0 8px;
+  }
+  p {
+    margin: 0 0 10px;
+  }
+}
+
+.Updated {
+  color: $secondary;
+  font-size: 13px;
+}

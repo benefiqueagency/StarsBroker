@@ -1,0 +1,209 @@
+@import '../../constants/styles';
+
+.Modal {
+  max-width: calc(100vw - 32px);
+  padding-bottom: 0;
+  :global(.ant-modal-content) {
+    background: $primary;
+    border: 3px solid $primary-light;
+    border-radius: 10px;
+  }
+  :global(.ant-modal-body) {
+    padding: 28px 24px 24px;
+  }
+}
+
+.Tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.Tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  color: $secondary;
+  border: 1px solid $secondary;
+  border-radius: 5px;
+  font-family: MontserratBold;
+  font-size: 13px;
+  svg path {
+    fill: $secondary;
+  }
+  &:hover {
+    color: $secondary-hover;
+  }
+}
+
+.Active {
+  background: $secondary-hover;
+  border-color: $secondary-hover;
+  color: $primary-dark;
+  svg path {
+    fill: $primary-dark;
+  }
+  &:hover {
+    color: $primary-dark;
+  }
+}
+
+.Form {
+  :global(.ant-form-item) {
+    margin-bottom: 14px;
+  }
+  :global(.ant-form-item-label) {
+    padding-bottom: 4px;
+  }
+}
+
+.Label {
+  font-family: GilroyRegular;
+  :global(.ant-form-item-label) > label {
+    color: $secondary;
+  }
+}
+
+.Input {
+  height: 40px;
+  color: $light-gray;
+  background-color: $primary-light;
+  border-color: $primary-light;
+  font-family: GilroyMedium;
+  input {
+    background-color: transparent;
+    color: $light-gray;
+  }
+  &:hover,
+  &:focus-within {
+    background-color: $primary-light-hover;
+    border-color: $primary-light-hover;
+  }
+  :global(.ant-input-prefix) {
+    margin-right: 10px;
+  }
+  :global(.ant-input-password-icon) {
+    color: $secondary;
+  }
+}
+
+.Row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 4px 0 18px;
+}
+
+.Checkbox {
+  font-family: GilroyMedium;
+  color: $light-gray;
+  :global(.ant-checkbox-inner) {
+    border-color: $secondary;
+    background: none;
+  }
+  :global(.ant-checkbox-checked) :global(.ant-checkbox-inner) {
+    background: $green;
+    border-color: $green;
+    &:after {
+      border-color: $primary;
+    }
+  }
+}
+
+.Terms {
+  font-size: 12px;
+  line-height: 18px;
+  color: #9aa0b4;
+}
+
+.LegalLink {
+  color: $white;
+  border-bottom: 1px dotted;
+  &:hover {
+    color: $green;
+  }
+}
+
+.DottedLink {
+  color: $dashed-link-hover;
+  text-transform: uppercase;
+  font-size: 12px;
+  border-bottom: 1px dotted;
+  font-family: GilroyBold;
+  &:hover {
+    color: $secondary-hover;
+  }
+}
+
+.Actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.Submit,
+.SubmitLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  height: 40px;
+  padding: 0 24px;
+  background: $green;
+  border-color: $green;
+  color: $primary;
+  border-radius: 999px;
+  box-shadow: rgba(131, 246, 177, 0.6) 0 15px 40px -12px;
+  font-family: MontserratBold;
+  &:hover,
+  &:focus {
+    background: $green-hover;
+    border-color: $green-hover;
+    color: $primary;
+  }
+}
+
+.Center {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.Title {
+  font-family: GilroyBold;
+  font-size: 20px;
+  color: $light-gray;
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+.Text {
+  color: rgba(238, 238, 238, 0.7);
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+.Message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 0 8px;
+  gap: 8px;
+}
+
+.Green {
+  color: $green;
+  font-weight: normal;
+}
+
+.Error {
+  color: $red;
+  text-align: center;
+  margin: -4px 0 10px;
+}

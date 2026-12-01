@@ -1,29 +1,27 @@
-# Stars Broker (frontend)
+# Quberan
 
-React-фронтенд сайту Stars Broker: лендинг, FAQ, бонуси та особистий кабінет.
-Бекенд (GraphQL) в цей репозиторій не входить.
+Торгова платформа Quberan: лендинг, FAQ, бонуси, особистий кабінет і API.
 
-## Стек
+- `src/` — фронтенд: React 18, React Router 5, Vite 6, Ant Design 4, SCSS, react-intl (EN основна, RU).
+- `server/` — API: Node.js (Fastify) і PostgreSQL. Опис і ендпоінти в [server/README.md](server/README.md).
 
-- React 18, React Router 5
-- Vite 6 (збирання і dev-сервер)
-- Ant Design 4 (тема через Less), SCSS-модулі (Dart Sass)
-- Apollo Client 3 (GraphQL), react-intl 6 (RU/EN)
+## Запуск локально
 
-## Запуск
-
-Потрібна Node.js 20 або новіша (рекомендовано 22, див. `.nvmrc`).
+Потрібні Node.js 20+ (рекомендовано 22) і PostgreSQL.
 
 ```bash
+# API
+cd server && npm install && npm run dev     # http://127.0.0.1:4000
+
+# фронтенд, в іншому терміналі
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:3000, /api проксується на порт 4000
 npm run build    # збирання в папку build/
-npm run preview  # перегляд зібраної версії
-npm run lint     # ESLint
+npm run lint
 ```
 
-## Налаштування
+## Сторінки
 
-Адреси API і ключ reCAPTCHA задаються змінними середовища.
-Скопіюйте `.env.example` у `.env` і змініть значення.
-Без `.env` використовуються старі адреси з 2020 року.
+`/` головна, `/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`,
+`/personal` кабінет (лише після входу), `/faq`, `/bonuses`, `/legal/terms`, `/legal/privacy`,
+`/legal/risk`, `/legal/affiliate`.

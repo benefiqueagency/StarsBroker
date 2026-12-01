@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { PersonalAreaLayout } from '../../layouts';
 
 import { Switch, Route } from 'react-router-dom';
@@ -10,41 +10,8 @@ import Finances from './Tabs/Finances';
 
 import ChargeHistory from '../../components/PersonalArea/ChargeHistory';
 
-import { useHistory } from 'react-router-dom';
-import { useLazyQuery } from '@apollo/client';
-import { gql } from '@apollo/client';
 
-const CHECK_TOKEN = gql`
-	query getTrades($token: String!) {
-		checkToken(token: $token) {
-			result
-		}
-	}
-`;
-
-const PersonalArea = ({ ...props }) => {
-	const history = useHistory();
-
-	useEffect(() => {
-		checkToken();
-	}, []);
-
-	const [checkToken] = useLazyQuery(CHECK_TOKEN, {
-		variables: {
-			token: localStorage.getItem('token'),
-		},
-		onCompleted: ({ checkToken: { result } }) => {
-			if (!result) {
-				localStorage.removeItem('token');
-				history.push('/');
-			}
-		},
-		onError: () => {
-			localStorage.removeItem('token');
-			history.push('/');
-		},
-	});
-
+const PersonalArea = () => {
 	return (
 		<PersonalAreaLayout
 			outsideContent={

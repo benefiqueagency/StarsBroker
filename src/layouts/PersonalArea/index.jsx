@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Spin, Layout, Menu, Breadcrumb } from 'antd';
+import { Layout, Menu, Breadcrumb } from 'antd';
 
 import TopBar from '../Header';
 import FooterBar from '../Footer';
 
 import styles from './index.module.scss';
 import { useHistory } from 'react-router-dom';
-import { gql } from '@apollo/client';
-import { useLazyQuery } from '@apollo/client';
+import { FormattedMessage } from 'react-intl';
+import { useAuth } from '../../auth/AuthProvider';
+import { BRAND } from '../../constants';
 import {
 	CopyIcon,
 	ExitIcon,
@@ -23,20 +24,8 @@ import { CopyToClipboard } from 'react-copy-to-clipboard';
 
 const { Content, Sider } = Layout;
 
-const GET_USER_DETAILS = gql`
-	query getUserInfoByIdAndHash($id: Int!, $hash: String!) {
-		getUserInfoByIdAndHash(id: $id, hash: $hash) {
-			id
-			email
-			username
-			lang
-		}
-	}
-`;
-
 const PersonalArea = ({ ...props }) => {
-	const [value, setValue] = useState('');
-	const [copied, setCopySuccess] = useState(false);
+	const [, setCopySuccess] = useState(false);
 	const [crumbItems, setCrumbItems] = useState([]);
 	const history = useHistory();
 	const [personalCardStyles, setPersonalCardStyles] = useState({
@@ -48,40 +37,7 @@ const PersonalArea = ({ ...props }) => {
 		background: '#2E354B',
 		height: 581,
 	});
-	const id =
-		history.location.state && history.location.state.id
-			? history.location.state.id
-			: '';
-	const hash =
-		history.location.state && history.location.state.hash
-			? history.location.state.hash
-			: '';
-	const [userDetail, setUserDetail] = useState({
-		id:
-			history.location.state && history.location.state.id
-				? history.location.state.id
-				: '',
-		email:
-			history.location.state && history.location.state.email
-				? history.location.state.email
-				: '',
-		username:
-			history.location.state && history.location.state.username
-				? history.location.state.username
-				: '',
-		lang:
-			history.location.state && history.location.state.lang
-				? history.location.state.lang
-				: '',
-	});
-	const [isLoading, setIsLoading] = useState(false);
-	const [userDetails, { loading }] = useLazyQuery(GET_USER_DETAILS, {
-		variables: { id: id, hash: hash },
-		onCompleted: (data) => {
-			setUserDetail(data.getUserInfoByIdAndHash[0]);
-			setIsLoading(true);
-		},
-	});
+	const { user: userDetail, logout } = useAuth();
 
 	const setCrumbs = () => {
 		const {
@@ -128,30 +84,24 @@ const PersonalArea = ({ ...props }) => {
 	};
 
 	useEffect(() => {
-		if (id !== '' && hash !== '') {
-			userDetails();
-		}
-	}, []);
-
-	useEffect(() => {
 		personalCardStyleCorrection();
 		history.listen(() => personalCardStyleCorrection());
 	}, []);
-	const logOut = () => {
-		localStorage.removeItem('token');
+	const logOut = async () => {
+		await logout();
 		history.push('/');
 	};
 	return (
-		<Spin spinning={loading}>
+		<>
 			<Layout className={styles.MainLayout}>
-				<TopBar userDetail={userDetail} />
+				<TopBar />
 				<Content style={{ padding: '0 235px' }}>
 					<Breadcrumb className={styles.Breadcrumb}>
 						<Breadcrumb.Item
 							onClick={() => history.push('/')}
 							style={{ cursor: 'pointer' }}
 						>
-							STARS Broker
+							{BRAND}
 						</Breadcrumb.Item>
 						{crumbItems.map((crumbItem, index) => (
 							<Breadcrumb.Item
@@ -188,7 +138,7 @@ const PersonalArea = ({ ...props }) => {
 									>
 										<span>ID {userDetail && userDetail.id}</span>
 										<CopyToClipboard
-											text={userDetail && userDetail.id}
+											text={String(userDetail ? userDetail.id : '')}
 											onCopy={() => setCopySuccess(true)}
 										>
 											<span className={styles.CopyToClipBoard}>
@@ -196,7 +146,7 @@ const PersonalArea = ({ ...props }) => {
 											</span>
 										</CopyToClipboard>
 									</span>
-									<span style={{ fontFamily: 'GilroyBold' }} y>
+									<span style={{ fontFamily: 'GilroyBold' }}>
 										{userDetail && userDetail.username}
 									</span>
 									<span>{userDetail && userDetail.email}</span>
@@ -220,7 +170,7 @@ const PersonalArea = ({ ...props }) => {
 										}}
 									>
 										<span style={{ fontSize: 28, height: 28 }}>72.22%</span>
-										<span style={{ fontSize: 14 }}>Успешных сделок</span>
+										<span style={{ fontSize: 14 }}><FormattedMessage id='menu.successRate' /></span>
 									</div>
 									<Menu.Item
 										key='/personal'
@@ -228,7 +178,7 @@ const PersonalArea = ({ ...props }) => {
 										onClick={() => history.push('/personal')}
 									>
 										<ProfileIcon />{' '}
-										<span style={{ marginLeft: 8 }}>Профайл</span>
+										<span style={{ marginLeft: 8 }}><FormattedMessage id='menu.profile' /></span>
 										<div className={styles.MenuCount}>02</div>
 									</Menu.Item>
 									<Menu.Item
@@ -236,14 +186,14 @@ const PersonalArea = ({ ...props }) => {
 										onClick={() => history.push('/personal/deals-history')}
 									>
 										<HistoryIcon />{' '}
-										<span style={{ marginLeft: 8 }}>История сделок</span>
+										<span style={{ marginLeft: 8 }}><FormattedMessage id='menu.history' /></span>
 									</Menu.Item>
 									<Menu.Item
 										key='/personal/finances/*'
 										onClick={() => history.push('/personal/finances/charge')}
 									>
 										<FinanceIcon />{' '}
-										<span style={{ marginLeft: 8 }}>Финансы</span>
+										<span style={{ marginLeft: 8 }}><FormattedMessage id='menu.finances' /></span>
 										<div className={styles.MenuCount}>02</div>
 									</Menu.Item>
 									<Menu.Item
@@ -251,7 +201,7 @@ const PersonalArea = ({ ...props }) => {
 										onClick={() => history.push('/personal/support')}
 									>
 										<SupportIcon />{' '}
-										<span style={{ marginLeft: 8 }}>Служба поддержки</span>
+										<span style={{ marginLeft: 8 }}><FormattedMessage id='menu.support' /></span>
 									</Menu.Item>
 									<div style={{ marginTop: -10 }}>
 										<img src={Seperator} alt='seperator' />
@@ -261,7 +211,7 @@ const PersonalArea = ({ ...props }) => {
 										style={{ marginTop: 8 }}
 										onClick={() => logOut()}
 									>
-										<ExitIcon /> <span style={{ marginLeft: 8 }}>Выход</span>
+										<ExitIcon /> <span style={{ marginLeft: 8 }}><FormattedMessage id='menu.logout' /></span>
 									</Menu.Item>
 								</Menu>
 							</div>
@@ -272,7 +222,7 @@ const PersonalArea = ({ ...props }) => {
 				</Content>
 				<FooterBar />
 			</Layout>
-		</Spin>
+		</>
 	);
 };
 
