@@ -9,6 +9,9 @@ const config = {
 	appUrl: (env.APP_URL || 'http://localhost:3000').replace(/\/$/, ''),
 	cookieSecure: env.COOKIE_SECURE ? env.COOKIE_SECURE === 'true' : env.NODE_ENV === 'production',
 	demoBalance: Number(env.DEMO_BALANCE || 10000),
+	// Avatars and KYC documents. Must be writable by the API user.
+	uploadDir: env.UPLOAD_DIR || new URL('../uploads', import.meta.url).pathname,
+	minWithdrawal: Number(env.MIN_WITHDRAWAL || 10),
 	mail: {
 		host: env.SMTP_HOST || '',
 		port: Number(env.SMTP_PORT || 465),

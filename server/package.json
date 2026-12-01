@@ -5,11 +5,13 @@
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "migrate": "node src/migrate.js",
+    "make-admin": "node src/make-admin.js",
     "test": "node --test --test-concurrency=1 'test/**/*.test.js'"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.5",
     "@fastify/cors": "^11.4.3",
+    "@fastify/multipart": "^9.4.0",
     "@fastify/rate-limit": "^11.3.0",
     "@fastify/websocket": "^11.3.8",
     "bcryptjs": "^3.0.3",

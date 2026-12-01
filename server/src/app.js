@@ -2,6 +2,7 @@ import { EventEmitter } from 'node:events';
 import Fastify from 'fastify';
 import cookie from '@fastify/cookie';
 import rateLimit from '@fastify/rate-limit';
+import multipart from '@fastify/multipart';
 import websocket from '@fastify/websocket';
 import { ZodError } from 'zod';
 import config from './config.js';
@@ -16,6 +17,8 @@ import meRoutes from './routes/me.js';
 import marketRoutes from './routes/market.js';
 import tradeRoutes from './routes/trades.js';
 import wsRoutes from './routes/ws.js';
+import cabinetRoutes from './routes/cabinet.js';
+import adminRoutes from './routes/admin.js';
 
 export async function buildApp({
 	db = createPool(),
@@ -41,6 +44,7 @@ export async function buildApp({
 	await app.register(cookie);
 	await app.register(rateLimit, { max: 600, timeWindow: '1 minute' });
 	await app.register(websocket);
+	await app.register(multipart, { limits: { fileSize: 10 * 1024 * 1024, files: 1, fields: 5 } });
 
 	app.setErrorHandler((err, req, reply) => {
 		if (err instanceof ZodError) {
@@ -65,6 +69,8 @@ export async function buildApp({
 	await app.register(marketRoutes, { prefix: '/api/market' });
 	await app.register(tradeRoutes, { prefix: '/api' });
 	await app.register(wsRoutes, { prefix: '/api' });
+	await app.register(cabinetRoutes, { prefix: '/api' });
+	await app.register(adminRoutes, { prefix: '/api/admin' });
 
 	let stopSettlement = () => {};
 	// Called after migrations: loads assets, starts price feeds and trade settlement.
