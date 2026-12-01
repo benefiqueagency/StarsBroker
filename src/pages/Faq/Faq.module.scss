@@ -1,0 +1,106 @@
+@import '../../constants/styles';
+
+.Wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+  @media (max-width: 568px) {
+    padding: 36px 16px 64px;
+  }
+}
+
+.Title {
+  font-family: Montserrat, sans-serif;
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 1.2;
+  color: $light-gray;
+  text-align: center;
+  margin: 0 0 12px;
+  @media (max-width: 568px) {
+    font-size: 26px;
+  }
+}
+
+.Lead {
+  text-align: center;
+  color: $secondary;
+  font-size: 16px;
+  margin: 0 auto 40px;
+  max-width: 560px;
+}
+
+.List {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.Item {
+  background: $primary;
+  border: 1px solid $primary-light;
+  border-radius: 12px;
+  transition: border-color 0.2s;
+  &.Active {
+    border-color: rgba($green, 0.5);
+  }
+}
+
+.Question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: none;
+  border: 0;
+  color: $light-gray;
+  font-family: GilroyBold, sans-serif;
+  font-size: 18px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  @media (max-width: 568px) {
+    padding: 16px;
+    font-size: 16px;
+  }
+  &:focus-visible {
+    outline: 2px solid $green;
+    outline-offset: -2px;
+    border-radius: 12px;
+  }
+}
+
+.Icon {
+  flex: none;
+  color: $green;
+  font-size: 16px;
+  transition: transform 0.2s;
+  .Active & {
+    transform: rotate(45deg);
+  }
+}
+
+.Answer {
+  padding: 0 24px 22px;
+  color: rgba($light-gray, 0.8);
+  font-size: 16px;
+  line-height: 1.7;
+  @media (max-width: 568px) {
+    padding: 0 16px 18px;
+    font-size: 15px;
+  }
+  a {
+    color: $green;
+  }
+}
+
+.More {
+  margin-top: 32px;
+  text-align: center;
+  color: $secondary;
+  a {
+    color: $green;
+  }
+}

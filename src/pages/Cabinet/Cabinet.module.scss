@@ -1,0 +1,904 @@
+$bg: #232a3b;
+$bg2: #2e354b;
+$bg3: #3c4561;
+$line: rgba(145, 172, 212, 0.14);
+$muted: #91acd4;
+$text: #e3ebff;
+$green: #83f6b1;
+$red: #ff8080;
+$yellow: #ffd66b;
+$bold: GilroyBold, Gilroy, Arial, sans-serif;
+
+.Page {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background: $bg;
+	color: $text;
+	font-family: Gilroy, GilroyRegular, Arial, sans-serif;
+	font-size: 14px;
+}
+
+.Container {
+	flex: 1;
+	width: 100%;
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 24px 24px 64px;
+	display: grid;
+	grid-template-columns: 270px minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+}
+
+.Wide {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- Sidebar ---------- */
+
+.Side {
+	position: sticky;
+	top: 16px;
+	background: $bg2;
+	border: 1px solid $line;
+	border-radius: 16px;
+	padding: 24px 16px 16px;
+}
+
+.SideUser {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 4px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid $line;
+	b {
+		font-family: $bold;
+		font-size: 16px;
+		margin-top: 8px;
+	}
+}
+
+.Avatar {
+	width: 84px;
+	height: 84px;
+	border-radius: 50%;
+	object-fit: cover;
+	background: $bg3;
+	border: 2px solid $bg3;
+}
+.AvatarSmall {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	object-fit: cover;
+	background: $bg3;
+	flex: none;
+}
+
+.SideId {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: $muted;
+	font-size: 12px;
+	button {
+		color: $muted;
+		background: none;
+		border: 0;
+		cursor: pointer;
+		padding: 2px;
+		&:hover {
+			color: $text;
+		}
+	}
+}
+
+.SideStats {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin: 16px 0;
+	div {
+		background: $bg;
+		border-radius: 10px;
+		padding: 10px;
+		text-align: center;
+	}
+	b {
+		display: block;
+		font-family: $bold;
+		font-size: 18px;
+		color: $green;
+	}
+	span {
+		font-size: 11px;
+		color: $muted;
+	}
+}
+
+.SideNav {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	a,
+	button {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 11px 12px;
+		border-radius: 10px;
+		color: $muted;
+		background: none;
+		border: 0;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+		svg {
+			flex: none;
+			max-width: 20px;
+			max-height: 20px;
+		}
+		&:hover {
+			background: $bg3;
+			color: $text;
+		}
+	}
+}
+.SideActive {
+	background: $bg3 !important;
+	color: $text !important;
+}
+.NavCount {
+	margin-left: auto;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: 10px;
+	background: $green;
+	color: $bg;
+	font-size: 11px;
+	font-family: $bold;
+	line-height: 20px;
+	text-align: center;
+}
+
+/* ---------- Status badge ---------- */
+
+.Status {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 10px;
+	border-radius: 20px;
+	font-size: 11px;
+	font-family: $bold;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	background: $bg3;
+	color: $muted;
+}
+.Status_premium {
+	background: rgba(131, 246, 177, 0.15);
+	color: $green;
+}
+.Status_vip {
+	background: linear-gradient(90deg, #ffd66b, #f7a94a);
+	color: $bg;
+}
+
+.Pill {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 20px;
+	font-size: 12px;
+	white-space: nowrap;
+	background: $bg3;
+	color: $muted;
+}
+.PillGreen {
+	background: rgba(131, 246, 177, 0.14);
+	color: $green;
+}
+.PillRed {
+	background: rgba(255, 128, 128, 0.14);
+	color: $red;
+}
+.PillYellow {
+	background: rgba(255, 214, 107, 0.14);
+	color: $yellow;
+}
+
+/* ---------- Content ---------- */
+
+.Main {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+}
+
+.Title {
+	text-align: left;
+	margin: 0;
+	font-family: $bold;
+	font-size: 26px;
+	color: $text;
+}
+.Lead {
+	margin: -12px 0 0;
+	color: $muted;
+}
+
+.Card {
+	background: $bg2;
+	border: 1px solid $line;
+	border-radius: 16px;
+	padding: 20px;
+	min-width: 0;
+	h3 {
+		margin: 0 0 14px;
+		font-family: $bold;
+		font-size: 17px;
+		color: $text;
+	}
+	p {
+		color: $muted;
+	}
+}
+.CardHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-bottom: 14px;
+	h3 {
+		margin: 0;
+	}
+}
+
+.Grid2 {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+}
+.Grid3 {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+.Grid4 {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.Stat {
+	background: $bg2;
+	border: 1px solid $line;
+	border-radius: 14px;
+	padding: 16px;
+	span {
+		display: block;
+		color: $muted;
+		font-size: 12px;
+		margin-bottom: 6px;
+	}
+	b {
+		font-family: $bold;
+		font-size: 22px;
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+/* ---------- Forms ---------- */
+
+.Form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+.Fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+}
+.Field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	> span {
+		color: $muted;
+		font-size: 12px;
+	}
+	input,
+	select,
+	textarea {
+		width: 100%;
+		min-height: 42px;
+		padding: 10px 12px;
+		border-radius: 10px;
+		border: 1px solid transparent;
+		background: $bg;
+		color: $text;
+		font: inherit;
+		outline: none;
+		transition: border-color 0.15s;
+		&:focus {
+			border-color: rgba(145, 172, 212, 0.45);
+		}
+		&:disabled {
+			opacity: 0.6;
+			cursor: not-allowed;
+		}
+	}
+	textarea {
+		min-height: 110px;
+		resize: vertical;
+	}
+	select {
+		cursor: pointer;
+	}
+}
+.Hint {
+	color: $muted;
+	font-size: 12px;
+}
+.Error {
+	color: $red;
+	font-size: 13px;
+}
+.Success {
+	color: $green;
+	font-size: 13px;
+}
+.Actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.Btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 42px;
+	padding: 0 20px;
+	border-radius: 10px;
+	border: 0;
+	background: $green;
+	color: $bg;
+	font-family: $bold;
+	font-size: 14px;
+	cursor: pointer;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: filter 0.15s;
+	&:hover {
+		filter: brightness(1.07);
+		color: $bg;
+	}
+	&:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+}
+.BtnGhost {
+	background: $bg3;
+	color: $text;
+	&:hover {
+		color: $text;
+	}
+}
+.BtnDanger {
+	background: $red;
+}
+.BtnSmall {
+	min-height: 32px;
+	padding: 0 12px;
+	font-size: 13px;
+	border-radius: 8px;
+}
+
+.Tabs {
+	display: flex;
+	gap: 4px;
+	background: $bg;
+	padding: 4px;
+	border-radius: 12px;
+	flex-wrap: wrap;
+	button {
+		padding: 8px 14px;
+		border-radius: 9px;
+		border: 0;
+		background: none;
+		color: $muted;
+		font: inherit;
+		cursor: pointer;
+		&:hover {
+			color: $text;
+		}
+	}
+}
+.TabOn {
+	background: $bg3 !important;
+	color: $text !important;
+}
+
+/* ---------- Tables ---------- */
+
+.TableWrap {
+	overflow-x: auto;
+	margin: 0 -20px;
+	padding: 0 20px;
+}
+.Table {
+	width: 100%;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+	th {
+		text-align: left;
+		color: $muted;
+		font-weight: normal;
+		font-size: 12px;
+		padding: 8px 10px;
+		border-bottom: 1px solid $line;
+		white-space: nowrap;
+	}
+	td {
+		padding: 12px 10px;
+		border-bottom: 1px solid $line;
+		vertical-align: middle;
+	}
+	tr:last-child td {
+		border-bottom: 0;
+	}
+	tbody tr:hover td {
+		background: rgba(60, 69, 97, 0.35);
+	}
+}
+.Clickable {
+	cursor: pointer;
+}
+.Right {
+	text-align: right !important;
+}
+.Nowrap {
+	white-space: nowrap;
+}
+.Muted {
+	color: $muted;
+}
+.Green {
+	color: $green;
+}
+.Red {
+	color: $red;
+}
+.Empty {
+	text-align: center;
+	color: $muted;
+	padding: 32px 0;
+}
+.More {
+	display: flex;
+	justify-content: center;
+	margin-top: 14px;
+}
+
+.Asset {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	white-space: nowrap;
+}
+.Dir {
+	display: inline-block;
+	width: 0;
+	height: 0;
+	border-left: 5px solid transparent;
+	border-right: 5px solid transparent;
+}
+.DirUp {
+	border-bottom: 7px solid $green;
+}
+.DirDown {
+	border-top: 7px solid $red;
+}
+
+/* ---------- KYC ---------- */
+
+.Steps {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+.Doc {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px;
+	border-radius: 12px;
+	background: $bg;
+	border: 1px dashed rgba(145, 172, 212, 0.3);
+	cursor: pointer;
+	position: relative;
+	transition: border-color 0.15s;
+	&:hover {
+		border-color: $green;
+	}
+	input {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+	b {
+		display: block;
+		font-family: $bold;
+	}
+	span {
+		color: $muted;
+		font-size: 12px;
+	}
+}
+.DocDone {
+	border-style: solid;
+	border-color: rgba(131, 246, 177, 0.4);
+}
+.DocLocked {
+	cursor: default;
+	&:hover {
+		border-color: rgba(131, 246, 177, 0.4);
+	}
+}
+.DocIcon {
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	display: grid;
+	place-items: center;
+	background: $bg3;
+	color: $muted;
+	font-size: 18px;
+	flex: none;
+}
+.DocIconDone {
+	background: rgba(131, 246, 177, 0.15);
+	color: $green;
+}
+.Notice {
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: rgba(255, 214, 107, 0.1);
+	color: $yellow;
+	font-size: 13px;
+}
+.NoticeGreen {
+	background: rgba(131, 246, 177, 0.1);
+	color: $green;
+}
+.NoticeRed {
+	background: rgba(255, 128, 128, 0.1);
+	color: $red;
+}
+
+.AvatarRow {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+.FileBtn {
+	position: relative;
+	overflow: hidden;
+	input {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+}
+
+/* ---------- Support ---------- */
+
+.Thread {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	max-height: 460px;
+	overflow-y: auto;
+	padding: 4px 2px;
+}
+.Msg {
+	max-width: 80%;
+	padding: 10px 14px;
+	border-radius: 14px;
+	background: $bg3;
+	white-space: pre-wrap;
+	word-break: break-word;
+	align-self: flex-end;
+	small {
+		display: block;
+		margin-top: 4px;
+		color: $muted;
+		font-size: 11px;
+	}
+}
+.MsgStaff {
+	align-self: flex-start;
+	background: $bg;
+	border: 1px solid rgba(131, 246, 177, 0.25);
+}
+.TicketRow {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: $bg;
+	cursor: pointer;
+	border: 1px solid transparent;
+	text-align: left;
+	color: inherit;
+	font: inherit;
+	width: 100%;
+	&:hover {
+		border-color: $line;
+	}
+}
+.TicketTop {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	b {
+		font-family: $bold;
+	}
+}
+.TicketText {
+	color: $muted;
+	font-size: 13px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.List {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+/* ---------- Drawer (admin) ---------- */
+
+.Overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	background: rgba(10, 14, 24, 0.6);
+	display: flex;
+	justify-content: flex-end;
+}
+.Drawer {
+	width: min(640px, 100%);
+	height: 100%;
+	overflow-y: auto;
+	background: $bg;
+	border-left: 1px solid $line;
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	animation: slideIn 0.2s ease-out;
+}
+@keyframes slideIn {
+	from {
+		transform: translateX(40px);
+		opacity: 0;
+	}
+}
+.DrawerHead {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 12px;
+	h2 {
+		margin: 0;
+		font-family: $bold;
+		font-size: 22px;
+		color: $text;
+	}
+	button {
+		background: none;
+		border: 0;
+		color: $muted;
+		font-size: 22px;
+		cursor: pointer;
+	}
+}
+.Kv {
+	display: grid;
+	grid-template-columns: 140px 1fr;
+	gap: 8px 12px;
+	span {
+		color: $muted;
+	}
+}
+.Thumbs {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+	gap: 10px;
+	a {
+		display: block;
+		border-radius: 10px;
+		overflow: hidden;
+		background: $bg2;
+		border: 1px solid $line;
+		color: $muted;
+		font-size: 12px;
+		text-align: center;
+	}
+	img {
+		width: 100%;
+		height: 100px;
+		object-fit: cover;
+		display: block;
+	}
+	span {
+		display: block;
+		padding: 6px;
+	}
+}
+.Inline {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	> * {
+		flex: 1 1 140px;
+	}
+}
+
+/* ---------- Leaders ---------- */
+
+.Podium {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+.PodiumCard {
+	background: $bg2;
+	border: 1px solid $line;
+	border-radius: 16px;
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	text-align: center;
+	b {
+		font-family: $bold;
+		font-size: 16px;
+	}
+}
+.Place {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	font-family: $bold;
+	background: $bg3;
+}
+.Place1 {
+	background: linear-gradient(135deg, #ffe58f, #f7a94a);
+	color: $bg;
+}
+.Place2 {
+	background: linear-gradient(135deg, #e3ebff, #91acd4);
+	color: $bg;
+}
+.Place3 {
+	background: linear-gradient(135deg, #f3b17e, #b8703f);
+	color: $bg;
+}
+.PodiumProfit {
+	color: $green;
+	font-family: $bold;
+	font-size: 22px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+	.Container {
+		grid-template-columns: 220px minmax(0, 1fr);
+		padding: 20px 16px 48px;
+		gap: 16px;
+	}
+	.Grid4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 800px) {
+	.Container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.Side {
+		position: static;
+		padding: 16px;
+	}
+	.SideUser {
+		flex-direction: row;
+		text-align: left;
+		gap: 12px;
+		b {
+			margin-top: 0;
+		}
+	}
+	.SideUserText {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 2px;
+	}
+	.Avatar {
+		width: 56px;
+		height: 56px;
+	}
+	.SideStats {
+		display: none;
+	}
+	.SideNav {
+		flex-direction: row;
+		overflow-x: auto;
+		margin-top: 12px;
+		scrollbar-width: none;
+		a,
+		button {
+			flex: none;
+		}
+	}
+	.Grid2,
+	.Grid3,
+	.Steps,
+	.Fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.Podium {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.Title {
+		font-size: 22px;
+	}
+	.Kv {
+		grid-template-columns: 110px 1fr;
+	}
+}
+
+@media (max-width: 480px) {
+	.Grid4 {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 10px;
+	}
+	.Card {
+		padding: 16px;
+		border-radius: 14px;
+	}
+	.TableWrap {
+		margin: 0 -16px;
+		padding: 0 16px;
+	}
+	.Msg {
+		max-width: 92%;
+	}
+	.Stat b {
+		font-size: 18px;
+	}
+}

@@ -1,48 +1,56 @@
-import React from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { IntlProvider } from 'react-intl';
-import { DEFAULT_LANGUAGE } from '../constants';
+import { DEFAULT_LANGUAGE, LANGUAGE_LIST } from '../constants';
 import enMessages from '../languageProvider/locales/en_US.json';
 import ruMessages from '../languageProvider/locales/ru_RU.json';
 
+const MESSAGES = { en: enMessages, ru: ruMessages };
+const STORAGE_KEY = 'lang';
+
 const Context = React.createContext();
 
-class IntlProviderWrapper extends React.Component {
-	constructor(...args) {
-		super(...args);
-
-		this.switchToEnglish = () =>
-			this.setState({ locale: 'en', messages: enMessages });
-
-		this.switchToRussian = () => {
-			this.setState({ locale: 'ru', messages: ruMessages });
-		};
-
-		// pass everything in state to avoid creating object inside render method (like explained in the documentation)
-		this.state = {
-			locale: DEFAULT_LANGUAGE,
-			messages: ruMessages,
-			switchToEnglish: this.switchToEnglish,
-			switchToRussian: this.switchToRussian,
-		};
+function initialLocale() {
+	try {
+		const saved = localStorage.getItem(STORAGE_KEY);
+		if (saved && MESSAGES[saved]) return saved;
+	} catch {
+		// storage may be blocked; fall through to the default
 	}
+	return DEFAULT_LANGUAGE;
+}
 
-	render() {
-		const { children } = this.props;
-		const { locale, messages } = this.state;
+function IntlProviderWrapper({ children }) {
+	const [locale, setLocaleState] = useState(initialLocale);
 
-		return (
-			<Context.Provider value={this.state}>
-				<IntlProvider
-					key={locale}
-					locale={locale}
-					messages={messages}
-					defaultLocale={DEFAULT_LANGUAGE}
-				>
-					{children}
-				</IntlProvider>
-			</Context.Provider>
-		);
-	}
+	const setLocale = useCallback((next) => {
+		if (!MESSAGES[next]) return;
+		setLocaleState(next);
+		document.documentElement.lang = next;
+		try {
+			localStorage.setItem(STORAGE_KEY, next);
+		} catch {
+			// ignore
+		}
+	}, []);
+
+	const value = useMemo(
+		() => ({
+			locale,
+			setLocale,
+			languages: LANGUAGE_LIST,
+			switchToEnglish: () => setLocale('en'),
+			switchToRussian: () => setLocale('ru'),
+		}),
+		[locale, setLocale],
+	);
+
+	return (
+		<Context.Provider value={value}>
+			<IntlProvider locale={locale} messages={MESSAGES[locale]} defaultLocale={DEFAULT_LANGUAGE}>
+				{children}
+			</IntlProvider>
+		</Context.Provider>
+	);
 }
 
 export { IntlProviderWrapper, Context as IntlContext };

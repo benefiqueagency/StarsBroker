@@ -64,7 +64,7 @@ const TradeStatus = ({ type, money, time }) => {
 				<div className='card__content-wrap'>
 					<div className='card__time-wrap'>
 						<div>
-							<span className='card__coin'>SB Coin</span>
+							<span className='card__coin'>QB Coin</span>
 							<TriangleIcon />
 						</div>
 						<div className='card__time'>

@@ -1,24 +1,22 @@
-import React, { useState, useEffect, useContext } from 'react';
-import { Button, Layout, Menu, Modal } from 'antd';
+import React, { useState, useContext } from 'react';
+import { Button, Layout, Menu } from 'antd';
 import {
 	CircularProgressbarWithChildren,
 	buildStyles,
 } from 'react-circular-progressbar';
 import 'react-circular-progressbar/dist/styles.css';
 import styles from './index.module.scss';
-import Logo from '../../assets/img/logo.png';
+import Logo from '../../components/Logo';
 import User from '../../assets/img/user.png';
 import { CaretDownOutlined } from '@ant-design/icons';
-import { useHistory } from 'react-router-dom';
+import { useHistory, useLocation } from 'react-router-dom';
 import {
 	CloseIcon,
 	CopyIcon,
 	ExitIcon,
 	FinanceIcon,
 	HistoryIcon,
-	LoginIcon,
 	ProfileIcon,
-	RegistrationIcon,
 	SupportIcon,
 	VerticalIcon,
 } from '../../assets/icons';
@@ -26,78 +24,39 @@ import Vip from '../../assets/img/vip.png';
 import Avatar from '../../assets/img/avatar.png';
 import Seperator from '../../assets/img/separator.png';
 import FlagEN from '../../assets/flags/en';
-import FlagIT from '../../assets/flags/it';
 import FlagROM from '../../assets/flags/rom';
 import IntlMessages from '../../utils/intlMessages';
-import Login from '../../components/Login';
-import Registration from '../../components/Registration';
-import { gql } from '@apollo/client';
-import { useMutation } from '@apollo/client';
 import { IntlContext } from '../../config/intlContext';
+import { useAuth } from '../../auth/AuthProvider';
+import { authApi } from '../../api/client';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
-
-export const UPDATE_LANG = gql`
-	mutation($token: String!, $lang: String) {
-		updateUserLang(token: $token, lang: $lang) {
-			id
-			email
-			username
-			lang
-		}
-	}
-`;
 
 const { Header } = Layout;
 
-const TopBar = ({ userDetail, ...props }) => {
-	const { switchToEnglish, switchToRussian } = useContext(IntlContext);
-	const [updateLang] = useMutation(UPDATE_LANG);
-	const [component, setComponent] = useState('Login');
-	const [showModal, setShowModal] = useState(false);
+const TopBar = () => {
+	const { locale, setLocale } = useContext(IntlContext);
+	const { user: userDetail, logout } = useAuth();
 	const [toggleMenu, setToggleMenu] = useState(false);
 	const [langPopover, setLangPopover] = useState(false);
-	const [isSigned, setIsSigned] = useState(false);
-	const [copied, setCopySuccess] = useState(false);
+	const [, setCopySuccess] = useState(false);
 	const history = useHistory();
+	const location = useLocation();
+	const isSigned = Boolean(userDetail);
 
 	const percentage = 66;
 
-	useEffect(() => {
-		if (localStorage.getItem('token') !== null) {
-			setIsSigned(true);
-		}
-	}, []);
+	const openLogin = () => history.push({ pathname: '/login', state: { background: location } });
 
-	const logOut = () => {
-		localStorage.removeItem('token');
+	const logOut = async () => {
+		setToggleMenu(false);
+		await logout();
 		history.push('/');
 	};
-	const switchLang = (value) => {
-		const lang = value;
-		const token = localStorage.getItem('token');
-		if (token !== null) {
-			updateLang({ variables: { token, lang } })
-				.then((res) => {
-					console.log('res', res.data.updateUserLang);
-					history.push({
-						pathname: '/personal',
-						state: {
-							id: res.data.updateUserLang.id,
-							email: res.data.updateUserLang.email,
-							username: res.data.updateUserLang.username,
-							lang: res.data.updateUserLang.lang,
-						},
-					});
-				})
-				.catch((err) => {
-					console.log('err', err);
-				});
-		}
 
-		if (lang === 'EN') {
-			return switchToEnglish();
-		}
-		return switchToRussian();
+	const switchLang = (lang) => {
+		setLangPopover(false);
+		setLocale(lang);
+		if (isSigned) authApi.updateMe({ lang }).catch(() => {});
 	};
 
 	return (
@@ -109,30 +68,33 @@ const TopBar = ({ userDetail, ...props }) => {
 					alignItems: 'center',
 				}}
 			>
-				<div className={styles.Logo}>
-					<img src={Logo} alt='logo' />
+				<div className={styles.Logo} onClick={() => history.push('/')}>
+					<Logo />
 				</div>
-				<Menu mode='horizontal' className={styles.Menu}>
+				<Menu mode='horizontal' className={styles.Menu} disabledOverflow selectable={false}>
 					<Menu.Item
 						key='1'
 						className={styles.MenuItem}
 						onClick={() => history.push('/')}
 					>
-						Главная
+						<IntlMessages id='nav.home' />
 					</Menu.Item>
 					<Menu.Item
 						key='2'
 						className={styles.MenuItem}
 						onClick={() => history.push('/faq')}
 					>
-						F.A.Q
+						<IntlMessages id='nav.faq' />
+					</Menu.Item>
+					<Menu.Item key='4' className={styles.MenuItem} onClick={() => history.push('/leaders')}>
+						<IntlMessages id='nav.leaders' />
 					</Menu.Item>
 					<Menu.Item
 						key='3'
 						className={styles.MenuItemGreen}
 						onClick={() => history.push('/bonuses')}
 					>
-						Бонусы
+						<IntlMessages id='nav.bonuses' />
 					</Menu.Item>
 				</Menu>
 			</div>
@@ -143,8 +105,8 @@ const TopBar = ({ userDetail, ...props }) => {
 					position: 'relative',
 				}}
 			>
-				<Button type='primary' className={styles.TradeButton}>
-					Торговать
+				<Button type='primary' className={styles.TradeButton} onClick={() => (isSigned ? history.push('/trade') : openLogin())}>
+					<IntlMessages id='nav.trade' />
 				</Button>
 				{isSigned ? (
 					<>
@@ -161,8 +123,7 @@ const TopBar = ({ userDetail, ...props }) => {
 								})}
 								className={styles.NotAuthUser}
 							>
-								<img src={Avatar} alt='user' />
-								<div className={styles.Count}>02</div>
+								<img src={userDetail?.avatarUrl || Avatar} alt='user' style={{ objectFit: 'cover' }} />
 							</CircularProgressbarWithChildren>
 						</div>
 						<CaretDownOutlined
@@ -172,7 +133,7 @@ const TopBar = ({ userDetail, ...props }) => {
 					</>
 				) : (
 					<>
-						<div className={styles.NotAuth} onClick={() => setShowModal(true)}>
+						<div className={styles.NotAuth} onClick={openLogin}>
 							<CircularProgressbarWithChildren
 								value={0}
 								strokeWidth={4}
@@ -193,16 +154,14 @@ const TopBar = ({ userDetail, ...props }) => {
 						setLangPopover(!langPopover);
 					}}
 				>
-					<span style={{ marginRight: 4 }}>
-						{useContext(IntlContext).locale}
-					</span>
+					<span style={{ marginRight: 4, textTransform: 'uppercase' }}>{locale}</span>
 					<CaretDownOutlined
 						style={langPopover ? { transform: 'rotate(180deg)' } : {}}
 					/>
 				</div>
 				{langPopover && (
 					<div className={styles.LangPopover}>
-						<span className={styles.LangItem} onClick={() => switchLang('EN')}>
+						<span className={styles.LangItem} onClick={() => switchLang('en')}>
 							<FlagEN />
 							<span
 								className={styles.LangItem}
@@ -215,19 +174,7 @@ const TopBar = ({ userDetail, ...props }) => {
 								ENG
 							</span>
 						</span>
-						<span className={styles.LangItem}>
-							<FlagIT />
-							<span
-								style={{
-									paddingLeft: 9,
-									fontSize: 16,
-									fontFamily: 'MontserratBold',
-								}}
-							>
-								IT
-							</span>
-						</span>
-						<span onClick={() => switchLang('RU')} className={styles.LangItem}>
+						<span onClick={() => switchLang('ru')} className={styles.LangItem}>
 							<FlagROM />
 							<span
 								style={{
@@ -250,6 +197,7 @@ const TopBar = ({ userDetail, ...props }) => {
 			</div>
 			{toggleMenu && (
 				<>
+					{isSigned && (
 					<div className={styles.Popover}>
 						<div className={styles.First}>
 							<div className={styles.FirstSiderTop}>
@@ -257,7 +205,7 @@ const TopBar = ({ userDetail, ...props }) => {
 									<img src={Vip} alt='vip' />
 								</span>
 								<span className={styles.FirstAvatar}>
-									<img src={Avatar} alt='avatar' />
+									<img src={userDetail?.avatarUrl || Avatar} alt='avatar' style={{ objectFit: 'cover' }} />
 								</span>
 								<span
 									style={{
@@ -269,7 +217,7 @@ const TopBar = ({ userDetail, ...props }) => {
 								>
 									<span>ID {userDetail && userDetail.id}</span>
 									<CopyToClipboard
-										text={userDetail && userDetail.id}
+										text={String(userDetail ? userDetail.id : '')}
 										onCopy={() => setCopySuccess(true)}
 									>
 										<span className={styles.CopyToClipBoard}>
@@ -304,7 +252,7 @@ const TopBar = ({ userDetail, ...props }) => {
 								>
 									<span style={{ fontSize: 28, height: 28 }}>72.22%</span>
 									<span style={{ fontSize: 14, paddingTop: 8 }}>
-										Успешных сделок
+										<IntlMessages id='menu.successRate' />
 									</span>
 								</div>
 							</div>
@@ -317,29 +265,33 @@ const TopBar = ({ userDetail, ...props }) => {
 								style={{ background: '#2e354b' }}
 								className={styles.SecondSiderMenu}
 							>
+								{userDetail?.role === 'admin' && (
+									<Menu.Item key='0' onClick={() => history.push('/admin')}>
+										<SupportIcon /> <span style={{ marginLeft: 8 }}><IntlMessages id='menu.admin' /></span>
+									</Menu.Item>
+								)}
 								<Menu.Item key='1' onClick={() => history.push('/personal/')}>
-									<ProfileIcon /> <span style={{ marginLeft: 8 }}>Профайл</span>
+									<ProfileIcon /> <span style={{ marginLeft: 8 }}><IntlMessages id='menu.profile' /></span>
 								</Menu.Item>
 								<Menu.Item
 									key='2'
 									onClick={() => history.push('/personal/deals-history/')}
 								>
 									<HistoryIcon />{' '}
-									<span style={{ marginLeft: 8 }}>История сделок</span>
+									<span style={{ marginLeft: 8 }}><IntlMessages id='menu.history' /></span>
 								</Menu.Item>
 								<Menu.Item
 									key='3'
 									onClick={() => history.push('/personal/finances/charge')}
 								>
-									<FinanceIcon /> <span style={{ marginLeft: 8 }}>Финансы</span>
-									<div className={styles.MenuCount}>02</div>
+									<FinanceIcon /> <span style={{ marginLeft: 8 }}><IntlMessages id='menu.finances' /></span>
 								</Menu.Item>
 								<Menu.Item
 									key='4'
 									onClick={() => history.push('/personal/support/')}
 								>
 									<SupportIcon />{' '}
-									<span style={{ marginLeft: 8 }}>Служба поддержки</span>
+									<span style={{ marginLeft: 8 }}><IntlMessages id='menu.support' /></span>
 								</Menu.Item>
 								<div style={{ marginTop: -22 }}>
 									<img src={Seperator} alt='seperator' />
@@ -349,11 +301,12 @@ const TopBar = ({ userDetail, ...props }) => {
 									style={{ marginTop: -16 }}
 									onClick={() => logOut()}
 								>
-									<ExitIcon /> <span style={{ marginLeft: 8 }}>Выход</span>
+									<ExitIcon /> <span style={{ marginLeft: 8 }}><IntlMessages id='menu.logout' /></span>
 								</Menu.Item>
 							</Menu>
 						</div>
 					</div>
+					)}
 
 					<div className={styles.MobilePopover}>
 						<span
@@ -363,7 +316,7 @@ const TopBar = ({ userDetail, ...props }) => {
 								// marginTop: 36,
 							}}
 						>
-							<img src={Avatar} alt='avatar' />
+							<img src={userDetail?.avatarUrl || Avatar} alt='avatar' style={{ objectFit: 'cover' }} />
 						</span>
 						<span
 							style={{
@@ -374,9 +327,9 @@ const TopBar = ({ userDetail, ...props }) => {
 								paddingTop: 16,
 							}}
 						>
-							<span>ID 2281488</span>
+							<span>ID {userDetail && userDetail.id}</span>
 							<CopyToClipboard
-								text='ID 2281488'
+								text={String(userDetail ? userDetail.id : '')}
 								onCopy={() => setCopySuccess(true)}
 							>
 								<span className={styles.CopyToClipBoard}>
@@ -392,66 +345,35 @@ const TopBar = ({ userDetail, ...props }) => {
 								paddingTop: 10,
 							}}
 						>
-							Xoxolpro
+							{userDetail ? userDetail.username : <IntlMessages id='app.guest' />}
 						</span>
 						<div style={{ marginTop: 14, lineHeight: 'initial' }}>
 							<img src={Seperator} alt='seperator' />
 						</div>
 						<Menu mode='vertical' className={styles.MobileMenu}>
 							<Menu.Item key='1' onClick={() => history.push('/')}>
-								Главная
+								<IntlMessages id='nav.home' />
 							</Menu.Item>
 							<Menu.Item key='2' onClick={() => history.push('/faq')}>
-								F.A.Q
+								<IntlMessages id='nav.faq' />
+							</Menu.Item>
+							<Menu.Item key='4' onClick={() => history.push('/leaders')}>
+								<IntlMessages id='nav.leaders' />
 							</Menu.Item>
 							<Menu.Item key='3' onClick={() => history.push('/bonuses')}>
-								Бонусы
+								<IntlMessages id='nav.bonuses' />
 							</Menu.Item>
 						</Menu>
-						<Button type='primary' className={styles.MobileTradeButton}>
-							Торговать
+						{!isSigned && (
+							<Button className={styles.MobileTradeButton} onClick={openLogin}>
+								<IntlMessages id='app.login' />
+							</Button>
+						)}
+						<Button type='primary' className={styles.MobileTradeButton} onClick={() => (isSigned ? history.push('/trade') : openLogin())}>
+							<IntlMessages id='nav.trade' />
 						</Button>
 					</div>
 				</>
-			)}
-			{showModal && (
-				<Modal
-					width={420}
-					visible={setShowModal}
-					footer={null}
-					className={styles.Modal}
-					onCancel={() => setShowModal(false)}
-					bodyStyle={{
-						borderRadius: 5,
-						paddingBottom: 0,
-					}}
-				>
-					<div
-						style={{ display: 'flex', justifyContent: 'center', marginTop: 29 }}
-					>
-						<Button
-							type={'primary'}
-							icon={<LoginIcon style={{ marginRight: 5 }} />}
-							onClick={() => setComponent('Login')}
-							className={`${styles.ModalButtonLogin} ${
-								component === 'Login' ? styles.Active : ''
-							}`}
-						>
-							<IntlMessages id='app.login' />
-						</Button>
-						<Button
-							type={'primary'}
-							icon={<RegistrationIcon style={{ marginRight: 5 }} />}
-							onClick={() => setComponent('Registration')}
-							className={`${styles.ModalButtonRegister} ${
-								component === 'Registration' ? styles.Active : ''
-							}`}
-						>
-							<IntlMessages id='app.registration' />
-						</Button>
-					</div>
-					{component === 'Login' ? <Login /> : <Registration />}
-				</Modal>
 			)}
 		</Header>
 	);

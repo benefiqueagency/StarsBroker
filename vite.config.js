@@ -18,7 +18,11 @@ const antdTheme = {
 
 export default defineConfig({
 	plugins: [react()],
-	server: { port: 3000 },
+	server: {
+		port: 3000,
+		// The API runs separately (server/); in production nginx routes /api to it.
+		proxy: { '/api': { target: 'http://127.0.0.1:4000', ws: true } },
+	},
 	preview: { port: 3000 },
 	build: {
 		outDir: 'build',

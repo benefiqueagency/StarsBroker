@@ -1,0 +1,188 @@
+@import '../../constants/styles';
+
+.Wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+  @media (max-width: 568px) {
+    padding: 36px 16px 64px;
+  }
+}
+
+.Title {
+  font-family: Montserrat, sans-serif;
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 1.2;
+  color: $light-gray;
+  text-align: center;
+  margin: 0 0 12px;
+  @media (max-width: 568px) {
+    font-size: 26px;
+  }
+}
+
+.Lead {
+  text-align: center;
+  color: $secondary;
+  font-size: 16px;
+  max-width: 560px;
+  margin: 0 auto 56px;
+}
+
+.Offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  margin-bottom: 72px;
+  &.Reverse .Card {
+    order: 2;
+  }
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-bottom: 56px;
+    &.Reverse .Card {
+      order: 0;
+    }
+  }
+}
+
+.Card {
+  position: relative;
+  aspect-ratio: 1.6;
+  width: 100%;
+  max-width: 460px;
+  justify-self: center;
+  border-radius: 20px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  color: #fff;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.28), transparent 45%);
+    pointer-events: none;
+  }
+  @media (max-width: 568px) {
+    padding: 18px 20px;
+    border-radius: 16px;
+  }
+}
+
+.Green {
+  background: linear-gradient(135deg, #1f6f5c 0%, #2bb67f 55%, #83f6b1 100%);
+}
+
+.Violet {
+  background: linear-gradient(135deg, #2c2a6b 0%, #6b3fd4 55%, #c86bff 100%);
+}
+
+.Gold {
+  background: linear-gradient(135deg, #2a2418 0%, #7a5a1c 50%, #f3c75f 100%);
+}
+
+.CardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.CardTag {
+  font-family: MontserratBold, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 99px;
+  padding: 5px 12px;
+}
+
+.CardBadge {
+  font-family: Montserrat, sans-serif;
+  font-weight: 900;
+  font-size: clamp(40px, 7vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+.CardBrand {
+  font-family: MontserratBold, sans-serif;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.Info {
+  h2 {
+    font-family: GilroyBold, sans-serif;
+    font-size: 30px;
+    line-height: 1.2;
+    color: $light-gray;
+    margin: 0 0 18px;
+    @media (max-width: 568px) {
+      font-size: 22px;
+    }
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+  }
+  li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 12px;
+    color: rgba($light-gray, 0.85);
+    font-size: 16px;
+    line-height: 1.55;
+    &::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 5px;
+      width: 14px;
+      height: 8px;
+      border-left: 3px solid $green;
+      border-bottom: 3px solid $green;
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+.Btn {
+  background: $green;
+  color: $primary-light;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-family: MontserratBold, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: rgba(131, 246, 177, 0.6) 0 15px 40px -12px;
+  transition: background 0.2s;
+  &:hover {
+    background: $green-hover;
+  }
+  &:focus-visible {
+    outline: 2px solid $light-gray;
+    outline-offset: 3px;
+  }
+}
+
+.Note {
+  text-align: center;
+  color: $secondary;
+  font-size: 14px;
+  max-width: 640px;
+  margin: 0 auto;
+  a {
+    color: $green;
+  }
+}

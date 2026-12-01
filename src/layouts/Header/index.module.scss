@@ -10,10 +10,7 @@ $header-collapse: 900px;
   height: 109px;
   background: $primary-dark;
   border-bottom: 1px solid rgba(170, 170, 170, 0.5);
-  padding: 0 235px;
-  @media (max-width: $tablet) {
-    padding: 0 90px;
-  }
+  padding: 0 clamp(24px, 8vw, 235px);
   @media (max-width: $header-collapse) {
     height: 51px;
     padding: 0 16px;
@@ -22,13 +19,11 @@ $header-collapse: 900px;
 
 .Menu {
   text-transform: uppercase;
-  margin-left: 96px;
+  margin-left: clamp(16px, 4vw, 96px);
   background: none;
   border: none;
   height: 100%;
-  @media (max-width: $tablet) {
-    margin-left: 31px;
-  }
+  flex: none;
   @media (max-width: $header-collapse) {
     display: none;
   }
@@ -75,11 +70,11 @@ $header-collapse: 900px;
   box-shadow: rgba(131, 246, 177, 0.6) 0px 15px 40px -12px;
   font-family: MontserratBold;
   font-size: 14px;
-  margin-right: 66px;
+  margin-right: clamp(16px, 3vw, 66px);
   @media (max-width: $header-collapse) {
     height: 31px;
     width: 75px;
-    margin-left: 21px;
+    margin-left: 0;
     padding: 0 10px;
     font-size: 10px;
     margin-right: 14px;
@@ -122,7 +117,10 @@ $header-collapse: 900px;
 }
 
 .NotAuth {
-  margin-right: 36px;
+  margin-right: clamp(12px, 2vw, 36px);
+  @media (max-width: $header-collapse) {
+    display: none;
+  }
   &:hover {
     cursor: pointer;
   }
@@ -150,8 +148,8 @@ $header-collapse: 900px;
 
 .Arrow {
   color: #888c94;
-  margin-right: 33px;
-  margin-left: 16px;
+  margin-right: clamp(12px, 2vw, 33px);
+  margin-left: 12px;
   @media (max-width: $header-collapse) {
     display: none;
   }
@@ -440,4 +438,35 @@ $header-collapse: 900px;
     cursor: pointer;
     background: $primary-light-hover;
   }
+}
+
+// Smallest phones (320–380px): tighten everything so the bar fits on one line.
+@media (max-width: 380px) {
+  .Header {
+    padding: 0 12px;
+  }
+  .Logo {
+    zoom: 0.8;
+  }
+  .TradeButton {
+    margin-right: 10px;
+  }
+  .Lang {
+    margin-right: 8px;
+  }
+}
+
+// Laptops and tablets: Russian labels are longer, so pull the nav items closer.
+@media (max-width: 1279px) {
+  .MenuItem,
+  .MenuItemGreen {
+    margin: 0 2px !important;
+    padding: 0 10px !important;
+  }
+}
+
+.Lang {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
 }
