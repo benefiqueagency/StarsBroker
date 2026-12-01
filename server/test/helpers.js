@@ -10,7 +10,8 @@ export async function setup() {
 	await migrate(db, () => {});
 	const outbox = [];
 	const mailer = { outbox, send: async (m) => outbox.push(m) };
-	const app = await buildApp({ db, mailer, logger: false });
+	const app = await buildApp({ db, mailer, logger: false, live: false, settlement: false });
+	await app.startMarket();
 	return { app, db, outbox };
 }
 

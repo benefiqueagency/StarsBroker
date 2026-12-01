@@ -21,7 +21,7 @@ const HomePage = () => {
 	const location = useLocation();
 	const { user } = useAuth();
 	const start = () =>
-		user ? history.push('/personal') : history.push({ pathname: '/register', state: { background: location } });
+		user ? history.push('/trade') : history.push({ pathname: '/register', state: { background: location } });
 	const cta = (
 		<Button type='primary' className='start-trading primary-btn' onClick={start}>
 			{T('home.cta')}

@@ -5,6 +5,7 @@
   "dependencies": {
     "@ant-design/icons": "^4.8.3",
     "antd": "^4.24.16",
+    "lightweight-charts": "^4.2.3",
     "moment": "^2.31.0",
     "react": "^18.3.1",
     "react-circular-progressbar": "^2.2.0",

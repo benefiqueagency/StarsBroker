@@ -102,7 +102,7 @@ const TopBar = () => {
 					position: 'relative',
 				}}
 			>
-				<Button type='primary' className={styles.TradeButton} onClick={() => (isSigned ? history.push('/personal') : openLogin())}>
+				<Button type='primary' className={styles.TradeButton} onClick={() => (isSigned ? history.push('/trade') : openLogin())}>
 					<IntlMessages id='nav.trade' />
 				</Button>
 				{isSigned ? (
@@ -360,7 +360,7 @@ const TopBar = () => {
 								<IntlMessages id='app.login' />
 							</Button>
 						)}
-						<Button type='primary' className={styles.MobileTradeButton} onClick={() => (isSigned ? history.push('/personal') : openLogin())}>
+						<Button type='primary' className={styles.MobileTradeButton} onClick={() => (isSigned ? history.push('/trade') : openLogin())}>
 							<IntlMessages id='nav.trade' />
 						</Button>
 					</div>

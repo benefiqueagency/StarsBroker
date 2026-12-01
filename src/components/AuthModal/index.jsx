@@ -295,7 +295,7 @@ function VerifyEmail({ token }) {
 
 	if (state === 'loading') return <Message icon={false} title={T('verify.loading')} />;
 	if (state === 'error') return <Message icon={false} title={T('error.invalid_token')} text={T('verify.errorText')} />;
-	return <Message title={T('verify.done')} text={T('verify.doneText')} action={{ to: '/personal', label: T('verify.cta') }} />;
+	return <Message title={T('verify.done')} text={T('verify.doneText')} action={{ to: '/trade', label: T('verify.cta') }} />;
 }
 
 function Message({ icon = true, title, text, action }) {
@@ -345,7 +345,7 @@ export default function AuthModal() {
 	const background = location.state?.background;
 	const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : null;
 	const close = () => history.push(background || '/');
-	const goNext = () => history.push(safeNext || (background && background.pathname !== '/' ? background : '/personal'));
+	const goNext = () => history.push(safeNext || (background && background.pathname !== '/' ? background : '/trade'));
 
 	let content;
 	if (done?.kind === 'registered') {
@@ -353,7 +353,7 @@ export default function AuthModal() {
 			<Message
 				title={T('registration.success')}
 				text={T('registration.successText', { email: <b className={styles.Green}>{done.email}</b> })}
-				action={{ to: '/personal', label: T('verify.cta') }}
+				action={{ to: '/trade', label: T('verify.cta') }}
 			/>
 		);
 	} else if (done?.kind === 'forgotSent') {

@@ -9,6 +9,7 @@ import Faq from '../pages/Faq';
 import Bonus from '../pages/Bonus';
 import Home from '../pages/Home';
 import Legal from '../pages/Legal';
+import TradePage from '../pages/Trade';
 
 const Routes = () => {
 	const location = useLocation();
@@ -20,6 +21,7 @@ const Routes = () => {
 			<Switch location={background || location}>
 				<Route path='/' exact component={Home} />
 				<Route path={AUTH_PATHS} exact component={Home} />
+				<PrivateRoute path='/trade' component={TradePage} />
 				<PrivateRoute path='/personal' component={PersonalAreaContainer} />
 				<Route path='/faq' component={Faq} />
 				<Route path='/bonuses' component={Bonus} />
